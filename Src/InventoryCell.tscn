@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bweaw508g7adg"]
+
+[ext_resource type="Texture2D" uid="uid://vbarplt606kr" path="res://Assets/inventory_cell.png" id="1_vl57a"]
+[ext_resource type="Script" uid="uid://dmrj3mb6p4mel" path="res://Src/inventory_cell.gd" id="2_q6uho"]
+
+[node name="InventoryCell" type="TextureRect" unique_id=629541674]
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("1_vl57a")
+script = ExtResource("2_q6uho")

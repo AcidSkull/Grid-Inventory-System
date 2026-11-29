@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c587rah7cc8jm"]
+
+[ext_resource type="Script" uid="uid://bh4uhp7s8lrja" path="res://Src/inventory_container.gd" id="1_76txv"]
+[ext_resource type="PackedScene" uid="uid://bweaw508g7adg" path="res://Src/InventoryCell.tscn" id="2_l3cy7"]
+[ext_resource type="Script" uid="uid://ygxmds3ebjkt" path="res://Src/inventory_data.gd" id="3_5r5hb"]
+[ext_resource type="PackedScene" uid="uid://blgq4ik2qagb6" path="res://Src/ItemBox.tscn" id="3_k336s"]
+
+[sub_resource type="Resource" id="Resource_l3cy7"]
+script = ExtResource("3_5r5hb")
+rows = 10
+cols = 10
+metadata/_custom_type_script = "uid://ygxmds3ebjkt"
+
+[node name="InventoryContainer" type="Control" unique_id=1371313611]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_76txv")
+inventory_cell_scene = ExtResource("2_l3cy7")
+item_scene = ExtResource("3_k336s")
+inventory = SubResource("Resource_l3cy7")
+
+[node name="CellGrid" type="GridContainer" parent="." unique_id=326529750]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="ItemLayer" type="Control" parent="." unique_id=1250199627]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

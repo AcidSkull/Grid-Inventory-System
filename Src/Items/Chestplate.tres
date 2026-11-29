@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://c6tn84w8sqfov"]
+
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/item.gd" id="1_6spv6"]
+[ext_resource type="Texture2D" uid="uid://d1wpku22hbcqh" path="res://Assets/Chestplate.png" id="2_teyin"]
+
+[resource]
+script = ExtResource("1_6spv6")
+texture = ExtResource("2_teyin")
+name = "Chestplate"
+width = 2
+height = 2
+type = 5
+metadata/_custom_type_script = "uid://chragy60v850o"
