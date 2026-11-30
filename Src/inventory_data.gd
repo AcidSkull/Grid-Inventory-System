@@ -16,23 +16,27 @@ func setup_cells() -> void:
 func add_item(item: Item, item_quantity: int = 1) -> void:
 	if cells.is_empty() or item == null: return
 	
-	var item_to_add := ItemEntry.new(item)
-	item_to_add.quantity = item_quantity
+	var remaining := item_quantity
 	
 	for row in cells:
 		for cell in row:
 			if cell == null or !cell.compare_item(item) or cell.is_stack_full(): continue
-			if cell.add(item_to_add.quantity) <= 0: 
-				item_to_add.update.emit()
-				return
+			remaining = cell.add(remaining)
+			cell.update.emit()
+			if remaining <= 0: return 
 	
-	var cords: Vector2i = check_for_free_spot(item)
-	if cords.x != -1:
-		for row in range(cords.x, cords.x + item.width):
-			for col in range(cords.y, cords.y + item.height):
-				cells[row][col] = item_to_add
-	
-	item_to_add.update.emit()
+	while remaining > 0:
+		var cords: Vector2i = check_for_free_spot(item)
+		if cords.x == -1: return
+		
+		var entry := ItemEntry.new(item)
+		entry.quantity = mini(remaining, entry.max_quantity)
+		remaining -= entry.quantity
+		
+		for x in range(cords.x, cords.x + item.width):
+			for y in range(cords.y, cords.y + item.height):
+				cells[x][y] = entry
+		entry.update.emit() 
 
 func check_for_free_spot(item: Item) -> Vector2i:
 	for x in range(cols - item.width + 1):
