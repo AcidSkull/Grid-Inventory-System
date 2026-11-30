@@ -25,18 +25,23 @@ func _ready() -> void:
 	inventory.add_item(InventoryManager.get_item("Chestplate"))
 	inventory.add_item(InventoryManager.get_item("Sword"))
 	
+	for y in range(inventory.rows):
+		for x in range(inventory.cols):
+			var entry = inventory.cells[x][y]
+			if entry != null: print(entry.name, " (", entry.quantity, ")")
+	
 	setup_items()
 
 func setup_items() -> void:
 	var cells := inventory.cells
 	var seen := {}
 	
-	for x in range(inventory.rows):
-		for y in range(inventory.cols):
+	for y in range(inventory.rows):
+		for x in range(inventory.cols):
 			var item = cells[x][y]
-			if item == null or seen.has(item.get_instance_id()): continue
+			if item == null or seen.has(item): continue
 			
-			seen[item.get_instance_id()] = item
+			seen[item] = true
 			
 			var new_item_scene = item_scene.instantiate()
 			new_item_scene.setup(item, x, y)

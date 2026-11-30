@@ -14,15 +14,21 @@ func setup_cells() -> void:
 			cells[x].append(null)
 
 func add_item(item: Item, item_quantity: int = 1) -> void:
-	if cells.is_empty() or item == null: return
+	if cells.is_empty() or item == null or item_quantity <= 0: return
 	
 	var remaining := item_quantity
+	var visited := {}
 	
-	for row in cells:
-		for cell in row:
-			if cell == null or !cell.compare_item(item) or cell.is_stack_full(): continue
-			remaining = cell.add(remaining)
-			cell.update.emit()
+	for y in range(rows):
+		for x in range(cols):
+			var entry: ItemEntry = cells[x][y]
+			if entry == null or visited.has(entry): continue
+			
+			visited[entry] = true
+			if not entry.compare_item(item) or entry.is_stack_full(): continue
+			
+			remaining = entry.add(remaining)
+			entry.update.emit()
 			if remaining <= 0: return 
 	
 	while remaining > 0:
@@ -30,17 +36,17 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 		if cords.x == -1: return
 		
 		var entry := ItemEntry.new(item)
-		entry.quantity = mini(remaining, entry.max_quantity)
-		remaining -= entry.quantity
+		entry.quantity = 0
+		remaining = entry.add(remaining)
 		
-		for x in range(cords.x, cords.x + item.width):
-			for y in range(cords.y, cords.y + item.height):
+		for x in range(cords.x, cords.x + entry.width):
+			for y in range(cords.y, cords.y + entry.height):
 				cells[x][y] = entry
 		entry.update.emit() 
 
 func check_for_free_spot(item: Item) -> Vector2i:
-	for x in range(cols - item.width + 1):
-		for y in range(rows - item.height + 1):
+	for y in range(rows - item.height + 1):
+		for x in range(cols - item.width + 1):
 			if is_area_free(x, y, item.width, item.height):
 				return Vector2i(x, y)
 	return Vector2i(-1, -1)
