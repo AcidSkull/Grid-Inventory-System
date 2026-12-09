@@ -1,6 +1,9 @@
 extends Node
 
-const CELL_SIZE := 32
+var picked_item: ItemBox
+var picked_item_entry: ItemEntry
+var picked_inventory: InventoryData
+
 var items = {}
 
 func _ready() -> void:
@@ -27,3 +30,13 @@ func _load_resources_from_folder_to_dict(path: String) -> Dictionary:
 
 func get_item(item_name: String) -> Item:
 	return items.get(item_name)
+
+func pick_up_item(item: ItemBox, inventory: InventoryData) -> void:
+	picked_item = item
+	picked_item_entry = item.held_item
+	picked_inventory = inventory
+
+func put_down_item() -> void:
+	picked_item_entry = null
+	picked_inventory = null
+	picked_item.queue_free()

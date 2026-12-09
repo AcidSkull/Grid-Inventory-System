@@ -39,9 +39,7 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 		entry.quantity = 0
 		remaining = entry.add(remaining)
 		
-		for x in range(cords.x, cords.x + entry.width):
-			for y in range(cords.y, cords.y + entry.height):
-				cells[x][y] = entry
+		place_item(entry, cords)
 		entry.update.emit() 
 
 func check_for_free_spot(item: Item) -> Vector2i:
@@ -57,3 +55,35 @@ func is_area_free(start_x: int, start_y: int, w: int, h: int) -> bool:
 			if cells[x][y] != null:
 				return false
 	return true
+
+func can_place_item_here(item: ItemEntry, coords: Vector2i) -> bool:
+	if coords.x < 0 or coords.y < 0: return false
+	if coords.x + item.width > cols: return false
+	if coords.y + item.height > rows: return false
+	
+	for x in range(coords.x, coords.x + item.width):
+		for y in range(coords.y, coords.y + item.height):
+			if cells[x][y] == item: continue
+			if cells[x][y] != null: 
+				return false
+	return true
+
+func place_item(item: ItemEntry, cords: Vector2i) -> void:
+	for x in range(cords.x, cords.x + item.width):
+		for y in range(cords.y, cords.y + item.height):
+			cells[x][y] = item
+
+func search_for_item(item: ItemEntry) -> Vector2i:
+	for y in range(rows):
+		for x in range(cols):
+			if cells[x][y] == item:
+				return Vector2i(x, y)
+	return Vector2i(-1, -1)
+
+func remove_item(item: ItemEntry) -> void:
+	var coords := search_for_item(item)
+	if coords.x == -1: return
+	
+	for x in range(coords.x, coords.x + item.width):
+		for y in range(coords.y,  coords.y + item.height):
+			cells[x][y] = null
