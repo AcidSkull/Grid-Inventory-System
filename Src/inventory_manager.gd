@@ -6,6 +6,9 @@ var picked_inventory: InventoryData
 
 var items = {}
 
+var player_inventory: InventoryData = preload("uid://d04yphajvry6o")
+var storage_inventory: InventoryData = null
+
 func _ready() -> void:
 	items = _load_resources_from_folder_to_dict("res://Src/Items/")
 

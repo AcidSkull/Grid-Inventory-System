@@ -1,3 +1,4 @@
+@tool
 extends Control
 class_name InventoryContainer
 
@@ -12,6 +13,10 @@ class_name InventoryContainer
 @export var occupied_color: Color = Color.RED
 
 @export_category("Inventory resources")
+@export var inventory_type: inv_type:
+	set(new_value):
+		inventory_type = new_value
+		notify_property_list_changed()
 @export var inventory: InventoryData
 
 @onready var cell_grid: GridContainer = $CellGrid
@@ -19,7 +24,19 @@ class_name InventoryContainer
 
 const CELL_SIZE := 32
 
+enum inv_type{
+	NONE, PLAYER, STORAGE
+}
+
 func _ready() -> void:
+	if Engine.is_editor_hint(): return
+	
+	match inventory_type:
+		inv_type.PLAYER:
+			inventory = InventoryManager.player_inventory
+	
+	if inventory == null: return
+	
 	cell_grid.columns = inventory.cols
 	for i in range(inventory.rows * inventory.cols):
 		cell_grid.add_child(inventory_cell_scene.instantiate())
@@ -36,6 +53,8 @@ func _ready() -> void:
 	setup_items()
 
 func _process(_delta: float) -> void:
+	if Engine.is_editor_hint(): return
+	
 	for c in cell_grid.get_children():
 		c.self_modulate = default_color
 	
@@ -50,6 +69,12 @@ func _process(_delta: float) -> void:
 			var y := origin.y + dy
 			if x < 0 or y < 0 or x >= inventory.cols or y >= inventory.rows: continue
 			_get_cell_node(x, y).self_modulate = color
+
+func _validate_property(property: Dictionary) -> void:
+	match property.name:
+		"inventory":
+			if inventory_type != inv_type.NONE:
+				property.usage = PROPERTY_USAGE_NO_EDITOR
 
 func setup_items() -> void:
 	var cells := inventory.cells
