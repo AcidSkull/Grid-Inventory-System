@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://wtru6sywiy8r" path="res://Src/item_cursor.gd" id="1_gr8vm"]
 
 [node name="ItemCursor" type="TextureRect" unique_id=1423842573 groups=["item_cursor"]]
+z_index = 100
 mouse_filter = 2
 expand_mode = 1
 script = ExtResource("1_gr8vm")

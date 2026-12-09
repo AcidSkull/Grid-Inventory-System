@@ -41,14 +41,8 @@ func _ready() -> void:
 	for i in range(inventory.rows * inventory.cols):
 		cell_grid.add_child(inventory_cell_scene.instantiate())
 	
+	inventory.contents_changed.connect(_refresh)
 	inventory.setup_cells()
-	
-	# TODO delete this
-	inventory.add_item(InventoryManager.get_item("Apple"), 2)
-	inventory.add_item(InventoryManager.get_item("Apple"), 2)
-	inventory.add_item(InventoryManager.get_item("Apple"), 2)
-	inventory.add_item(InventoryManager.get_item("Chestplate"))
-	inventory.add_item(InventoryManager.get_item("Sword"))
 	
 	setup_items()
 
@@ -69,6 +63,11 @@ func _process(_delta: float) -> void:
 			var y := origin.y + dy
 			if x < 0 or y < 0 or x >= inventory.cols or y >= inventory.rows: continue
 			_get_cell_node(x, y).self_modulate = color
+
+func _refresh() -> void:
+	for item_scene in item_layer.get_children():
+		item_scene.queue_free()
+	setup_items()
 
 func _validate_property(property: Dictionary) -> void:
 	match property.name:

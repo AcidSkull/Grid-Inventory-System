@@ -4,13 +4,14 @@ var picked_item: ItemBox
 var picked_item_entry: ItemEntry
 var picked_inventory: InventoryData
 
-var items = {}
+var items: Dictionary = {}
 
 var player_inventory: InventoryData = preload("uid://d04yphajvry6o")
 var storage_inventory: InventoryData = null
 
 func _ready() -> void:
 	items = _load_resources_from_folder_to_dict("res://Src/Items/")
+	player_inventory.setup_cells()
 
 func _load_resources_from_folder_to_dict(path: String) -> Dictionary:
 	var resources := {}
@@ -43,3 +44,7 @@ func put_down_item() -> void:
 	picked_item_entry = null
 	picked_inventory = null
 	picked_item.queue_free()
+
+func add_to_player_inventory(item_name: String, qunatity: int = 1) -> void:
+	var item := get_item(item_name)
+	player_inventory.add_item(item, qunatity)

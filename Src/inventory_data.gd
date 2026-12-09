@@ -1,6 +1,8 @@
 extends Resource
 class_name InventoryData
 
+signal contents_changed
+
 @export var rows: int = 1
 @export var cols: int = 1
 
@@ -14,7 +16,8 @@ func setup_cells() -> void:
 			cells[x].append(null)
 
 func add_item(item: Item, item_quantity: int = 1) -> void:
-	if cells.is_empty() or item == null or item_quantity <= 0: return
+	if item == null or item_quantity <= 0: return
+	if cells.is_empty(): setup_cells()
 	
 	var remaining := item_quantity
 	var visited := {}
@@ -41,6 +44,7 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 		
 		place_item(entry, cords)
 		entry.update.emit() 
+		contents_changed.emit()
 
 func check_for_free_spot(item: Item) -> Vector2i:
 	for y in range(rows - item.height + 1):
