@@ -119,7 +119,7 @@ func try_drop_item(item: ItemEntry) -> bool:
 	if not inventory.can_place_item_here(item, origin):
 		return false
 	
-	inventory.remove_item(item)
+	InventoryManager.picked_inventory.remove_item(item)
 	inventory.place_item(item, origin)
 	_place_item_scene(item, origin.x, origin.y)
 	return true
