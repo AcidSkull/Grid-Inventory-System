@@ -17,12 +17,21 @@ func _input(event: InputEvent) -> void:
 	var item := InventoryManager.picked_item_entry
 	if item == null: return
 	
-	for container: InventoryContainer  in get_tree().get_nodes_in_group("inventory container"):
-		if !container.is_mouse_inside(): continue
-		if container.try_drop_item(item):
-			get_viewport().set_input_as_handled()
-			InventoryManager.put_down_item()
-			queue_free()
+	var containers := get_tree().get_nodes_in_group("inventory container")
+	
+	var container: InventoryContainer = null
+	for c: InventoryContainer in containers:
+		if c != null and c.is_mouse_inside():
+			container = c
+			break
+	
+	if container == null:
+		InventoryManager.cancel_moving_item()
+		queue_free()
+	elif container.try_drop_item(item):
+		InventoryManager.put_down_item()
+		queue_free()
+	get_viewport().set_input_as_handled()
 
 func setup(item: ItemEntry, cell_size: int) -> void:
 	texture = item.texture

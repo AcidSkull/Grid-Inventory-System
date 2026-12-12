@@ -56,7 +56,7 @@ func _process(_delta: float) -> void:
 	if item == null or not is_mouse_inside(): return
 	
 	var origin := _get_drop_origin(item)
-	var can_drop := inventory.check_for_stack_target(item, origin) != null  or inventory.can_place_item_here(item, origin)
+	var can_drop := inventory.check_for_stack_target(item, origin) != null or inventory.can_place_item_here(item, origin)
 	_paint_area(origin, item.width, item.height, available_color if can_drop else occupied_color)
 
 func _paint_area(origin: Vector2i, w: int, h: int, color: Color) -> void:
