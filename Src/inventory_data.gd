@@ -34,6 +34,7 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 			entry.update.emit()
 			if remaining <= 0: return 
 	
+	var placed_new: bool = false
 	while remaining > 0:
 		var cords: Vector2i = check_for_free_spot(item)
 		if cords.x == -1: return
@@ -43,7 +44,10 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 		remaining = entry.add(remaining)
 		
 		place_item(entry, cords)
+		placed_new = true
 		entry.update.emit() 
+	
+	if placed_new:
 		contents_changed.emit()
 
 func check_for_free_spot(item: Item) -> Vector2i:
@@ -60,6 +64,16 @@ func is_area_free(start_x: int, start_y: int, w: int, h: int) -> bool:
 				return false
 	return true
 
+func check_for_stack_target(item: ItemEntry, origin: Vector2i) -> ItemEntry:
+	if origin.x < 0 or origin.y < 0 or origin.x >= cols or origin.y >= rows: return null
+	
+	var entry: ItemEntry = cells[origin.x][origin.y]
+	if entry == null or entry == item: return null
+	if item.is_stack_full(): return null
+	if not entry.compare_item_entry(item) or entry.is_stack_full(): return null
+	if search_for_item(entry) != origin: return null
+	return entry
+
 func can_place_item_here(item: ItemEntry, coords: Vector2i) -> bool:
 	if coords.x < 0 or coords.y < 0: return false
 	if coords.x + item.width > cols: return false
@@ -67,8 +81,9 @@ func can_place_item_here(item: ItemEntry, coords: Vector2i) -> bool:
 	
 	for x in range(coords.x, coords.x + item.width):
 		for y in range(coords.y, coords.y + item.height):
-			if cells[x][y] == item: continue
-			if cells[x][y] != null: 
+			var entry: ItemEntry = cells[x][y]
+			if entry == item: continue
+			if entry != null: 
 				return false
 	return true
 

@@ -53,20 +53,28 @@ func _process(_delta: float) -> void:
 		c.self_modulate = default_color
 	
 	var item := InventoryManager.picked_item_entry
-	if item == null or not _is_mouse_inside(): return
+	if item == null or not is_mouse_inside(): return
+	
+	var stack_target := _get_stack_target(item)
+	if stack_target != null:
+		_paint_area(inventory.search_for_item(stack_target), stack_target.width, stack_target.height, available_color)
+		return
 	
 	var origin := _get_drop_origin(item)
 	var color := available_color if inventory.can_place_item_here(item, origin) else occupied_color
-	for dx in range(item.width):
-		for dy in range(item.height):
+	_paint_area(origin, item.width, item.height, color)
+
+func _paint_area(origin: Vector2i, w: int, h: int, color: Color) -> void:
+	for dx in range(w):
+		for dy in range(h):
 			var x := origin.x + dx
 			var y := origin.y + dy
 			if x < 0 or y < 0 or x >= inventory.cols or y >= inventory.rows: continue
 			_get_cell_node(x, y).self_modulate = color
 
 func _refresh() -> void:
-	for item_scene in item_layer.get_children():
-		item_scene.queue_free()
+	for item in item_layer.get_children():
+		item.queue_free()
 	setup_items()
 
 func _validate_property(property: Dictionary) -> void:
@@ -89,11 +97,11 @@ func setup_items() -> void:
 
 func _place_item_scene(item: ItemEntry, x: int, y: int) -> void:
 	var new_item_scene = item_scene.instantiate()
+	item_layer.add_child(new_item_scene)
 	new_item_scene.setup(item, x, y, CELL_SIZE)
 	new_item_scene.item_picked_up.connect(_on_item_picked_up)
-	item_layer.add_child(new_item_scene)
 
-func _is_mouse_inside() -> bool:
+func is_mouse_inside() -> bool:
 	return cell_grid.get_global_rect().has_point(get_global_mouse_position())
 
 func _get_cell_node(x: int, y: int) -> Control:
@@ -106,14 +114,31 @@ func _get_drop_origin(item: ItemEntry) -> Vector2i:
 
 func _on_item_picked_up(item: ItemBox) -> void:
 	var cursor := item_cursor.instantiate()
-	cursor.setup(item.held_item, CELL_SIZE)
 	add_child(cursor)
+	cursor.setup(item.held_item, CELL_SIZE)
 	
 	InventoryManager.pick_up_item(item, inventory)
 
+func _get_stack_target(item: ItemEntry) -> ItemEntry:
+	if item.max_quantity <= 1: return null
+	return inventory.check_for_stack_target(item, _get_drop_origin(item))
+
 func try_drop_item(item: ItemEntry) -> bool:
-	if not _is_mouse_inside():
+	if not is_mouse_inside():
 		return false
+	
+	var target := _get_stack_target(item)
+	if target != null:
+		var leftover := target.add(item.quantity)
+		target.update.emit()
+		item.quantity = leftover
+		
+		if leftover == 0:
+			InventoryManager.picked_inventory.remove_item(item)
+			return true # cursor wywoła put_down_item() i sam się usunie
+		
+		item.update.emit() # odśwież label ukrytego ItemBoxa i kursora
+		return false # reszta zostaje na kursorze
 	
 	var origin := _get_drop_origin(item)
 	if not inventory.can_place_item_here(item, origin):

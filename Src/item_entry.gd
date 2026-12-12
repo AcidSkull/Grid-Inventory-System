@@ -3,39 +3,42 @@ class_name ItemEntry
 
 @warning_ignore("unused_signal") signal update
 
-var _item: Item
+var item: Item
 
 var quantity: int = 1
 var texture: Texture:
 	get():
-		return _item.texture
+		return item.texture
 var name: String:
 	get():
-		return _item.name
+		return item.name
 var width: int:
 	get():
-		return _item.width
+		return item.width
 var height: int:
 	get():
-		return _item.height
+		return item.height
 var type: Item.ItemType:
 	get():
-		return _item.type
+		return item.type
 var is_usable: bool:
 	get():
-		return _item.is_usable
+		return item.is_usable
 var value: int:
 	get():
-		return _item.value
+		return item.value
 var max_quantity: int:
 	get():
-		return _item.max_quantity
+		return item.max_quantity
 
 func _init(item_to_set: Item) -> void:
-	_item = item_to_set
+	item = item_to_set
 
 func compare_item(other: Item) -> bool:
-	return other != null and _item.name == other.name
+	return other != null and item == other
+
+func compare_item_entry(other: ItemEntry) -> bool:
+	return other != null and item == other.item
 
 func is_stack_full() -> bool:
 	return quantity >= max_quantity

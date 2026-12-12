@@ -43,7 +43,9 @@ func pick_up_item(item: ItemBox, inventory: InventoryData) -> void:
 func put_down_item() -> void:
 	picked_item_entry = null
 	picked_inventory = null
-	picked_item.queue_free()
+	if is_instance_valid(picked_item):
+		picked_item.queue_free()
+	picked_item = null
 
 func add_to_player_inventory(item_name: String, qunatity: int = 1) -> void:
 	var item := get_item(item_name)

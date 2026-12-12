@@ -7,3 +7,17 @@ z_index = 100
 mouse_filter = 2
 expand_mode = 1
 script = ExtResource("1_gr8vm")
+
+[node name="QuantityLabel" type="Label" parent="." unique_id=1746421746]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -19.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2

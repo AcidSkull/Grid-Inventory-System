@@ -1,6 +1,8 @@
 extends TextureRect
 class_name ItemCursor
 
+@onready var quantity_label: Label = $QuantityLabel
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
@@ -16,6 +18,7 @@ func _input(event: InputEvent) -> void:
 	if item == null: return
 	
 	for container: InventoryContainer  in get_tree().get_nodes_in_group("inventory container"):
+		if !container.is_mouse_inside(): continue
 		if container.try_drop_item(item):
 			get_viewport().set_input_as_handled()
 			InventoryManager.put_down_item()
@@ -24,3 +27,8 @@ func _input(event: InputEvent) -> void:
 func setup(item: ItemEntry, cell_size: int) -> void:
 	texture = item.texture
 	size = Vector2(item.width, item.height) * cell_size
+	item.update.connect(_update_quantity.bind(item))
+	_update_quantity(item)
+
+func _update_quantity(item: ItemEntry) -> void:
+	quantity_label.text = str(item.quantity) if item.max_quantity > 1 else ""

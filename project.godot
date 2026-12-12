@@ -24,6 +24,14 @@ InventoryManager="*uid://bffmhwr3jiodl"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[file_customization]
+
+folder_colors={
+"res://Assets/": "green",
+"res://Demo/": "teal",
+"res://Src/": "blue"
+}
+
 [input]
 
 pickup_item={
