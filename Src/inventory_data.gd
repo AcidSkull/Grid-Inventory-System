@@ -20,18 +20,13 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 	if cells.is_empty(): setup_cells()
 	
 	var remaining := item_quantity
-	var visited := {}
 	
 	for y in range(rows):
 		for x in range(cols):
 			var entry: ItemEntry = cells[x][y]
-			if entry == null or visited.has(entry): continue
-			
-			visited[entry] = true
-			if not entry.compare_item(item) or entry.is_stack_full(): continue
+			if entry == null or not entry.compare_item(item) or entry.is_stack_full(): continue
 			
 			remaining = entry.add(remaining)
-			entry.update.emit()
 			if remaining <= 0: return 
 	
 	var placed_new: bool = false
@@ -39,13 +34,11 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 		var cords: Vector2i = check_for_free_spot(item)
 		if cords.x == -1: return
 		
-		var entry := ItemEntry.new(item)
-		entry.quantity = 0
+		var entry := ItemEntry.new(item, 0)
 		remaining = entry.add(remaining)
 		
 		place_item(entry, cords)
 		placed_new = true
-		entry.update.emit() 
 	
 	if placed_new:
 		contents_changed.emit()
@@ -57,10 +50,11 @@ func check_for_free_spot(item: Item) -> Vector2i:
 				return Vector2i(x, y)
 	return Vector2i(-1, -1)
 
-func is_area_free(start_x: int, start_y: int, w: int, h: int) -> bool:
+func is_area_free(start_x: int, start_y: int, w: int, h: int, ignore: ItemEntry = null) -> bool:
 	for x in range(start_x, start_x + w):
 		for y in range(start_y, start_y + h):
-			if cells[x][y] != null:
+			var entry: ItemEntry = cells[x][y]
+			if entry != null and entry != ignore:
 				return false
 	return true
 
@@ -79,13 +73,7 @@ func can_place_item_here(item: ItemEntry, coords: Vector2i) -> bool:
 	if coords.x + item.width > cols: return false
 	if coords.y + item.height > rows: return false
 	
-	for x in range(coords.x, coords.x + item.width):
-		for y in range(coords.y, coords.y + item.height):
-			var entry: ItemEntry = cells[x][y]
-			if entry == item: continue
-			if entry != null: 
-				return false
-	return true
+	return is_area_free(coords.x, coords.y, item.width, item.height, item)
 
 func place_item(item: ItemEntry, cords: Vector2i) -> void:
 	for x in range(cords.x, cords.x + item.width):

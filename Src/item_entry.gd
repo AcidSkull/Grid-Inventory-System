@@ -31,8 +31,9 @@ var max_quantity: int:
 	get():
 		return item.max_quantity
 
-func _init(item_to_set: Item) -> void:
+func _init(item_to_set: Item, start_quantity: int = 1) -> void:
 	item = item_to_set
+	quantity = start_quantity
 
 func compare_item(other: Item) -> bool:
 	return other != null and item == other
@@ -47,4 +48,9 @@ func add(increment: int) -> int:
 	var space_left := max_quantity - quantity
 	var to_add := mini(increment, space_left)
 	quantity += to_add
+	update.emit()
 	return increment - to_add
+
+func merge_into(target: ItemEntry) -> void:
+	quantity = target.add(quantity)
+	update.emit()

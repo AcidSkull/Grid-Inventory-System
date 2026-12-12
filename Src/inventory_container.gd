@@ -55,14 +55,9 @@ func _process(_delta: float) -> void:
 	var item := InventoryManager.picked_item_entry
 	if item == null or not is_mouse_inside(): return
 	
-	var stack_target := _get_stack_target(item)
-	if stack_target != null:
-		_paint_area(inventory.search_for_item(stack_target), stack_target.width, stack_target.height, available_color)
-		return
-	
 	var origin := _get_drop_origin(item)
-	var color := available_color if inventory.can_place_item_here(item, origin) else occupied_color
-	_paint_area(origin, item.width, item.height, color)
+	var can_drop := inventory.check_for_stack_target(item, origin) != null  or inventory.can_place_item_here(item, origin)
+	_paint_area(origin, item.width, item.height, available_color if can_drop else occupied_color)
 
 func _paint_area(origin: Vector2i, w: int, h: int, color: Color) -> void:
 	for dx in range(w):
@@ -119,28 +114,20 @@ func _on_item_picked_up(item: ItemBox) -> void:
 	
 	InventoryManager.pick_up_item(item, inventory)
 
-func _get_stack_target(item: ItemEntry) -> ItemEntry:
-	if item.max_quantity <= 1: return null
-	return inventory.check_for_stack_target(item, _get_drop_origin(item))
-
 func try_drop_item(item: ItemEntry) -> bool:
 	if not is_mouse_inside():
 		return false
 	
-	var target := _get_stack_target(item)
-	if target != null:
-		var leftover := target.add(item.quantity)
-		target.update.emit()
-		item.quantity = leftover
-		
-		if leftover == 0:
-			InventoryManager.picked_inventory.remove_item(item)
-			return true # cursor wywoła put_down_item() i sam się usunie
-		
-		item.update.emit() # odśwież label ukrytego ItemBoxa i kursora
-		return false # reszta zostaje na kursorze
-	
 	var origin := _get_drop_origin(item)
+	var target := inventory.check_for_stack_target(item, origin)
+	
+	if target != null:
+		item.merge_into(target)
+		if item.quantity > 0: return false 
+		
+		InventoryManager.picked_inventory.remove_item(item)
+		return true
+	
 	if not inventory.can_place_item_here(item, origin):
 		return false
 	
