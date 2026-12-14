@@ -16,6 +16,7 @@ script = ExtResource("1_76txv")
 inventory_cell_scene = ExtResource("2_l3cy7")
 item_scene = ExtResource("3_k336s")
 item_cursor = ExtResource("4_u0obh")
+default_color = Color(1, 1, 1, 1)
 
 [node name="CellGrid" type="GridContainer" parent="." unique_id=326529750]
 layout_mode = 0
