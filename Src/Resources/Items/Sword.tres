@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://iuha84ifms35"]
 
-[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/item.gd" id="1_q540h"]
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/Models/item.gd" id="1_q540h"]
 [ext_resource type="Texture2D" uid="uid://cbnfhdtqsresd" path="res://Assets/Sword.png" id="2_jjogn"]
 
 [resource]

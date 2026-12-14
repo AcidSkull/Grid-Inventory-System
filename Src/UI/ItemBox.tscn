@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://blgq4ik2qagb6"]
 
-[ext_resource type="Script" uid="uid://cko5vn6f7fbwg" path="res://Src/item_box.gd" id="1_4ixmg"]
+[ext_resource type="Script" uid="uid://cko5vn6f7fbwg" path="res://Src/UI/item_box.gd" id="1_4ixmg"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4ixmg"]
 size = Vector2(32, 32)

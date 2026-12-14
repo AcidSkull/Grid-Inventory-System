@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bulv64maweci8"]
 
-[ext_resource type="Script" uid="uid://wtru6sywiy8r" path="res://Src/item_cursor.gd" id="1_gr8vm"]
+[ext_resource type="Script" uid="uid://wtru6sywiy8r" path="res://Src/UI/item_cursor.gd" id="1_gr8vm"]
 
 [node name="ItemCursor" type="TextureRect" unique_id=1423842573 groups=["item_cursor"]]
 z_index = 100

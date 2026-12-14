@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://i8fx8dyerb3h"]
 
-[ext_resource type="PackedScene" uid="uid://c587rah7cc8jm" path="res://Src/InventoryContainer.tscn" id="1_sat1r"]
+[ext_resource type="PackedScene" uid="uid://c587rah7cc8jm" path="res://Src/UI/InventoryContainer.tscn" id="1_sat1r"]
 [ext_resource type="Script" uid="uid://ba0vk43o2uvma" path="res://Demo/option_button.gd" id="3_4pecq"]
 [ext_resource type="Script" uid="uid://donhld7liw6wk" path="res://Demo/button.gd" id="3_y72vu"]
-[ext_resource type="Resource" uid="uid://bbj7wf2qfwacq" path="res://Src/InventoryData/storage_inventory.tres" id="6_3kcjy"]
+[ext_resource type="Resource" uid="uid://bbj7wf2qfwacq" path="res://Src/Resources/InventoryData/storage_inventory.tres" id="6_3kcjy"]
 
 [node name="DemoScene" type="Control" unique_id=2033523309]
 layout_mode = 3
@@ -35,7 +35,6 @@ text = "Player"
 
 [node name="PlayerInventory" parent="HBoxContainer/Player/VBoxContainer" unique_id=1371313611 instance=ExtResource("1_sat1r")]
 layout_mode = 2
-default_color = Color(1, 1, 1, 1)
 inventory_type = 1
 
 [node name="Storage" type="BoxContainer" parent="HBoxContainer" unique_id=1673821349]
@@ -52,7 +51,6 @@ text = "Storage"
 
 [node name="StorageInventory" parent="HBoxContainer/Storage/VBoxContainer" unique_id=1342050323 instance=ExtResource("1_sat1r")]
 layout_mode = 2
-default_color = Color(1, 1, 1, 1)
 inventory = ExtResource("6_3kcjy")
 
 [node name="OptionButton" type="OptionButton" parent="." unique_id=2081858210]

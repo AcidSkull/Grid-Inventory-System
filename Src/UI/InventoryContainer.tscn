@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c587rah7cc8jm"]
 
-[ext_resource type="Script" uid="uid://bh4uhp7s8lrja" path="res://Src/inventory_container.gd" id="1_76txv"]
-[ext_resource type="PackedScene" uid="uid://bweaw508g7adg" path="res://Src/InventoryCell.tscn" id="2_l3cy7"]
-[ext_resource type="PackedScene" uid="uid://blgq4ik2qagb6" path="res://Src/ItemBox.tscn" id="3_k336s"]
-[ext_resource type="PackedScene" uid="uid://bulv64maweci8" path="res://Src/ItemCursor.tscn" id="4_u0obh"]
+[ext_resource type="Script" uid="uid://bh4uhp7s8lrja" path="res://Src/UI/inventory_container.gd" id="1_0km2n"]
+[ext_resource type="PackedScene" uid="uid://bweaw508g7adg" path="res://Src/UI/InventoryCell.tscn" id="2_hfb7s"]
+[ext_resource type="PackedScene" uid="uid://blgq4ik2qagb6" path="res://Src/UI/ItemBox.tscn" id="3_aq4bk"]
+[ext_resource type="PackedScene" uid="uid://bulv64maweci8" path="res://Src/UI/ItemCursor.tscn" id="4_hm1sw"]
 
 [node name="InventoryContainer" type="Control" unique_id=1371313611 groups=["inventory container"]]
 layout_mode = 3
@@ -12,10 +12,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_76txv")
-inventory_cell_scene = ExtResource("2_l3cy7")
-item_scene = ExtResource("3_k336s")
-item_cursor = ExtResource("4_u0obh")
+script = ExtResource("1_0km2n")
+inventory_cell_scene = ExtResource("2_hfb7s")
+item_scene = ExtResource("3_aq4bk")
+item_cursor = ExtResource("4_hm1sw")
 default_color = Color(1, 1, 1, 1)
 
 [node name="CellGrid" type="GridContainer" parent="." unique_id=326529750]
