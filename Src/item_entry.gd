@@ -2,6 +2,7 @@ extends RefCounted
 class_name ItemEntry
 
 @warning_ignore("unused_signal") signal update
+@warning_ignore("unused_signal") signal remove(item: ItemEntry)
 
 var item: Item
 
@@ -18,12 +19,15 @@ var width: int:
 var height: int:
 	get():
 		return item.height
-var type: Item.ItemType:
+var type: Item.Type:
 	get():
 		return item.type
-var is_usable: bool:
+var equip_slot: Item.EquipSlot:
 	get():
-		return item.is_usable
+		return item.equip_slot
+var action: ItemAction:
+	get():
+		return item.action
 var value: int:
 	get():
 		return item.value
@@ -53,3 +57,11 @@ func add(increment: int) -> int:
 
 func merge_into(target: ItemEntry) -> void:
 	quantity = target.add(quantity)
+
+func execute_action() -> void:
+	action.execute()
+	if action.remove_after_use:
+		quantity -= 1
+		update.emit()
+		if quantity <= 0:
+			remove.emit(self)

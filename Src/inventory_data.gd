@@ -79,6 +79,8 @@ func place_item(item: ItemEntry, cords: Vector2i) -> void:
 	for x in range(cords.x, cords.x + item.width):
 		for y in range(cords.y, cords.y + item.height):
 			cells[x][y] = item
+			if !item.is_connected("remove", remove_item):
+				item.remove.connect(remove_item)
 
 func search_for_item(item: ItemEntry) -> Vector2i:
 	for y in range(rows):

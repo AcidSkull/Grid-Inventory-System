@@ -1,13 +1,22 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://brol3a7qnh6m6"]
 
 [ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/item.gd" id="1_g35gp"]
+[ext_resource type="Script" uid="uid://bpip2vyc8hukb" path="res://Src/ItemActions/heal_item_action.gd" id="1_rlpje"]
 [ext_resource type="Texture2D" uid="uid://xjc5ba0na4r1" path="res://Assets/Apple.png" id="2_f8yn4"]
+
+[sub_resource type="Resource" id="Resource_sw8t4"]
+script = ExtResource("1_rlpje")
+amount = 10
+metadata/_custom_type_script = "uid://bpip2vyc8hukb"
 
 [resource]
 script = ExtResource("1_g35gp")
 texture = ExtResource("2_f8yn4")
 name = "Apple"
+width = null
+height = null
 type = 2
-is_usable = true
+value = null
 max_quantity = 3
+action = SubResource("Resource_sw8t4")
 metadata/_custom_type_script = "uid://chragy60v850o"
