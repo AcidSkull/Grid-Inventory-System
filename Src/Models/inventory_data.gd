@@ -63,7 +63,6 @@ func check_for_stack_target(item: ItemEntry, origin: Vector2i) -> ItemEntry:
 	
 	var entry: ItemEntry = cells[origin.x][origin.y]
 	if entry == null or entry == item: return null
-	if item.is_stack_full(): return null
 	if not entry.compare_item_entry(item) or entry.is_stack_full(): return null
 	if search_for_item(entry) != origin: return null
 	return entry

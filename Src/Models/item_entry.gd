@@ -57,6 +57,7 @@ func add(increment: int) -> int:
 
 func merge_into(target: ItemEntry) -> void:
 	quantity = target.add(quantity)
+	update.emit()
 
 func execute_action() -> void:
 	action.execute()

@@ -45,7 +45,7 @@ func pick_up() -> void:
 	hide()
 
 func _update_quantity_label() -> void:
-	if held_item.max_quantity > 1:
+	if held_item.quantity > 1:
 		quantity_label.text = str(held_item.quantity)
 	else:
 		quantity_label.text = ""
@@ -57,8 +57,8 @@ func _on_update() -> void:
 
 func _make_custom_tooltip(for_text: String) -> Object:
 	var tooltip = tooltip_scene.instantiate()
-	if !InventoryManager.picked_item:
-		tooltip.get_node("label").text = for_text
+	tooltip.get_node("label").text = for_text
+	if InventoryManager.picked_item: tooltip.hide()
 	return tooltip
 
 func _on_context_menu_pressed(id: int) -> void:

@@ -44,4 +44,4 @@ func setup(item: ItemEntry, cell_size: int) -> void:
 	_update_quantity(item)
 
 func _update_quantity(item: ItemEntry) -> void:
-	quantity_label.text = str(item.quantity) if item.max_quantity > 1 else ""
+	quantity_label.text = str(item.quantity) if item.quantity > 1 else ""
