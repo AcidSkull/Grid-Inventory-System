@@ -57,7 +57,8 @@ func _on_update() -> void:
 
 func _make_custom_tooltip(for_text: String) -> Object:
 	var tooltip = tooltip_scene.instantiate()
-	tooltip.get_node("label").text = for_text
+	if !InventoryManager.picked_item:
+		tooltip.get_node("label").text = for_text
 	return tooltip
 
 func _on_context_menu_pressed(id: int) -> void:
