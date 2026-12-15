@@ -10,7 +10,7 @@ var player_inventory: InventoryData = preload("uid://d04yphajvry6o")
 var storage_inventory: InventoryData = null
 
 func _ready() -> void:
-	items = _load_resources_from_folder_to_dict("res://Src/Items/")
+	items = _load_resources_from_folder_to_dict("res://Src/Resources/Items/")
 	player_inventory.setup_cells()
 
 func _load_resources_from_folder_to_dict(path: String) -> Dictionary:

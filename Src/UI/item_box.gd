@@ -3,7 +3,7 @@ class_name ItemBox
 
 signal item_picked_up(item: ItemBox)
 
-const ITEM_BOX_TOOLTIP = preload("res://Src/ItemBoxTooltip.tscn")
+@export var tooltip_scene: PackedScene
 
 var held_item: ItemEntry
 
@@ -56,7 +56,7 @@ func _on_update() -> void:
 	_update_quantity_label()
 
 func _make_custom_tooltip(for_text: String) -> Object:
-	var tooltip = ITEM_BOX_TOOLTIP.instantiate()
+	var tooltip = tooltip_scene.instantiate()
 	tooltip.get_node("label").text = for_text
 	return tooltip
 
