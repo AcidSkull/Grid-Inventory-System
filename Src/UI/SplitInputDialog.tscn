@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://rks75lqxn8kh"]
+
+[ext_resource type="Script" uid="uid://dwnkqaadhuy8d" path="res://Src/UI/split_input_dialog.gd" id="1_51uwc"]
+
+[node name="SplitInputDialog" type="ConfirmationDialog" unique_id=435551869]
+oversampling_override = 1.0
+title = "Split stack"
+initial_position = 1
+visible = true
+script = ExtResource("1_51uwc")
+
+[node name="SpinBox" type="SpinBox" parent="." unique_id=963704994]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 51.0
+min_value = 1.0
+value = 1.0
+
+[connection signal="canceled" from="." to="." method="_on_canceled"]
+[connection signal="confirmed" from="." to="." method="_on_confirmed"]

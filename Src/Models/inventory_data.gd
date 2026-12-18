@@ -43,7 +43,7 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 	if placed_new:
 		contents_changed.emit()
 
-func check_for_free_spot(item: Item) -> Vector2i:
+func check_for_free_spot(item) -> Vector2i:
 	for y in range(rows - item.height + 1):
 		for x in range(cols - item.width + 1):
 			if is_area_free(x, y, item.width, item.height):
@@ -80,6 +80,7 @@ func place_item(item: ItemEntry, cords: Vector2i) -> void:
 			cells[x][y] = item
 			if !item.is_connected("remove", remove_item):
 				item.remove.connect(remove_item)
+				item.split.connect(_on_split)
 
 func search_for_item(item: ItemEntry) -> Vector2i:
 	for y in range(rows):
@@ -92,6 +93,24 @@ func remove_item(item: ItemEntry) -> void:
 	var coords := search_for_item(item)
 	if coords.x == -1: return
 	
+	if item.remove.is_connected(remove_item):
+		item.remove.disconnect(remove_item)
+	if item.split.is_connected(_on_split):
+		item.split.disconnect(_on_split)
+	
 	for x in range(coords.x, coords.x + item.width):
 		for y in range(coords.y,  coords.y + item.height):
 			cells[x][y] = null
+
+func _on_split(item: ItemEntry, new_stack_quantity: int) -> void:
+	if new_stack_quantity <= 0 or new_stack_quantity >= item.quantity: return
+	
+	var coords :=  check_for_free_spot(item)
+	if coords.x == -1: return
+	
+	var new_item: ItemEntry = ItemEntry.new(item.item, new_stack_quantity)
+	place_item(new_item, coords)
+	item.quantity -= new_stack_quantity
+	item.update.emit()
+	contents_changed.emit()
+	

@@ -1,12 +1,16 @@
 extends RefCounted
 class_name ItemEntry
 
-@warning_ignore("unused_signal") signal update
-@warning_ignore("unused_signal") signal remove(item: ItemEntry)
+signal update
+signal remove(item: ItemEntry)
+@warning_ignore("unused_signal") signal split(item: ItemEntry, new_stack_quantity: int)
 
 var item: Item
 
-var quantity: int = 1
+var quantity: int = 1:
+	set(new_value):
+		update.emit()
+		quantity = new_value
 var texture: Texture:
 	get():
 		return item.texture
