@@ -13,6 +13,9 @@ signal item_picked_up(item: ItemBox)
 var held_item: ItemEntry
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		tooltip_text = "" if InventoryManager.picked_item != null else held_item.name
+	
 	if event.is_action_pressed("pickup_item") and InventoryManager.picked_item == null:
 		pick_up()
 		accept_event()
@@ -26,7 +29,7 @@ func setup(item: ItemEntry, x: int, y: int, cell_size: int) -> void:
 	
 	_update_quantity_label()
 	
-	tooltip_text = """[b]%s[/b]""" % [held_item.name]
+	tooltip_text = ""
 	
 	context_menu.get_popup().id_pressed.connect(_on_context_menu_pressed)
 	_build_context_menu()
@@ -65,10 +68,10 @@ func _on_update() -> void:
 	_update_quantity_label()
 	_build_context_menu()
 
-func _make_custom_tooltip(for_text: String) -> Object:
+func _make_custom_tooltip(_for_text: String) -> Object:
+	if tooltip_scene == null: return
 	var tooltip = tooltip_scene.instantiate()
-	tooltip.get_node("label").text = for_text
-	if InventoryManager.picked_item: tooltip.hide()
+	tooltip.setup(held_item.name, held_item.description)
 	return tooltip
 
 func _on_context_menu_pressed(id: int) -> void:
