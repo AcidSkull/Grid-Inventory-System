@@ -2,7 +2,7 @@ extends RefCounted
 class_name ItemEntry
 
 signal update
-signal remove(item: ItemEntry)
+signal remove
 @warning_ignore("unused_signal") signal split(item: ItemEntry, new_stack_quantity: int)
 
 var item: Item
@@ -66,4 +66,4 @@ func execute_action() -> void:
 	if action.remove_after_use:
 		quantity -= 1
 		if quantity <= 0:
-			remove.emit(self)
+			remove.emit()

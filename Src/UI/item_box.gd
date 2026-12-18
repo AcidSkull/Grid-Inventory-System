@@ -99,5 +99,5 @@ func _split_stack(amount: int) -> void:
 func _drop_items(amount: int) -> void:
 	held_item.quantity -= amount
 	if held_item.quantity <= 0:
-		held_item.remove.emit(held_item)
+		held_item.remove.emit()
 		queue_free()
