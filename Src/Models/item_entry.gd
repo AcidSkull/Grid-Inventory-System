@@ -9,8 +9,8 @@ var item: Item
 
 var quantity: int = 1:
 	set(new_value):
-		update.emit()
 		quantity = new_value
+		update.emit()
 var texture: Texture:
 	get():
 		return item.texture
@@ -56,17 +56,14 @@ func add(increment: int) -> int:
 	var space_left := max_quantity - quantity
 	var to_add := mini(increment, space_left)
 	quantity += to_add
-	update.emit()
 	return increment - to_add
 
 func merge_into(target: ItemEntry) -> void:
 	quantity = target.add(quantity)
-	update.emit()
 
 func execute_action() -> void:
 	action.execute()
 	if action.remove_after_use:
 		quantity -= 1
-		update.emit()
 		if quantity <= 0:
 			remove.emit(self)

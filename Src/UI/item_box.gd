@@ -4,7 +4,7 @@ class_name ItemBox
 signal item_picked_up(item: ItemBox)
 
 @export var tooltip_scene: PackedScene
-@export var split_stack_scene: PackedScene
+@export var input_dialog_scene: PackedScene
 
 @onready var quantity_label: Label = $QuantityLabel
 @onready var context_menu: MenuButton = $ContextMenu
@@ -75,17 +75,29 @@ func _on_context_menu_pressed(id: int) -> void:
 		1:
 			held_item.execute_action()
 		2:
-			show_split_stack_dialog()
+			var dialog := _create_input_dialog()
+			dialog.get_amount.connect(_split_stack)
+			dialog.setup("Split stack", held_item.quantity - 1, 1)
 		3:
 			pass
 		4:
-			pass
+			if held_item.quantity > 1:
+				var dialog := _create_input_dialog()
+				dialog.get_amount.connect(_drop_items)
+				dialog.setup("Drop items", held_item.quantity, 0)
+			else:
+				_drop_items(1)
 
-func show_split_stack_dialog() -> void:
-	var dialog = split_stack_scene.instantiate()
-	dialog.split.connect(_on_split)
+func _create_input_dialog() -> InputDialog:
+	var dialog = input_dialog_scene.instantiate()
 	add_child(dialog)
-	dialog.set_max_value(held_item.quantity - 1)
+	return dialog
 
-func _on_split(amount: int) -> void:
+func _split_stack(amount: int) -> void:
 	held_item.split.emit(held_item, amount)
+
+func _drop_items(amount: int) -> void:
+	held_item.quantity -= amount
+	if held_item.quantity <= 0:
+		held_item.remove.emit(held_item)
+		queue_free()

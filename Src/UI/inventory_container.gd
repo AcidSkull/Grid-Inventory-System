@@ -131,7 +131,6 @@ func try_drop(item: ItemEntry, one := false) -> bool:
 		if not one: return true
 	
 	item.quantity -= moved
-	item.update.emit()
 	
 	if item.quantity > 0: return false
 	InventoryManager.picked_inventory.remove_item(item)

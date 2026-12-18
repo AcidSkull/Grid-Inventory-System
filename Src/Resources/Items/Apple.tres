@@ -17,6 +17,6 @@ width = null
 height = null
 type = 2
 value = null
-max_quantity = 3
+max_quantity = 5
 action = SubResource("Resource_sw8t4")
 metadata/_custom_type_script = "uid://chragy60v850o"

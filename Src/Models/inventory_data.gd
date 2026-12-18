@@ -111,6 +111,5 @@ func _on_split(item: ItemEntry, new_stack_quantity: int) -> void:
 	var new_item: ItemEntry = ItemEntry.new(item.item, new_stack_quantity)
 	place_item(new_item, coords)
 	item.quantity -= new_stack_quantity
-	item.update.emit()
 	contents_changed.emit()
 	
