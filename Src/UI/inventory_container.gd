@@ -114,24 +114,25 @@ func _on_item_picked_up(item: ItemBox) -> void:
 	
 	InventoryManager.pick_up_item(item, inventory)
 
-func try_drop_item(item: ItemEntry) -> bool:
-	if not is_mouse_inside():
-		return false
-	
+func try_drop(item: ItemEntry, one := false) -> bool:
 	var origin := _get_drop_origin(item)
 	var target := inventory.check_for_stack_target(item, origin)
+	var moved := 1
 	
 	if target != null:
-		item.merge_into(target)
-		if item.quantity > 0: return false 
-		
-		InventoryManager.picked_inventory.remove_item(item)
-		return true
+		var amount := 1 if one else item.quantity
+		moved = amount - target.add(amount)
+	else:
+		var placed := ItemEntry.new(item.item, 1) if one else item
+		if not inventory.can_place_item_here(placed, origin): return false
+		if not one: InventoryManager.picked_inventory.remove_item(item)
+		inventory.place_item(placed, origin)
+		_place_item_scene(placed, origin.x, origin.y)
+		if not one: return true
 	
-	if not inventory.can_place_item_here(item, origin):
-		return false
+	item.quantity -= moved
+	item.update.emit()
 	
+	if item.quantity > 0: return false
 	InventoryManager.picked_inventory.remove_item(item)
-	inventory.place_item(item, origin)
-	_place_item_scene(item, origin.x, origin.y)
 	return true

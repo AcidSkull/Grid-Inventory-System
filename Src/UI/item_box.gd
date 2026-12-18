@@ -6,10 +6,10 @@ signal item_picked_up(item: ItemBox)
 @export var tooltip_scene: PackedScene
 @export var split_stack_scene: PackedScene
 
-var held_item: ItemEntry
-
 @onready var quantity_label: Label = $QuantityLabel
 @onready var context_menu: MenuButton = $ContextMenu
+
+var held_item: ItemEntry
 
 func _gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pickup_item") and InventoryManager.picked_item == null:

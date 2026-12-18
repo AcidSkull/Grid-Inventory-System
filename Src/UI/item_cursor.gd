@@ -13,29 +13,33 @@ func _process(_delta: float) -> void:
 	global_position = get_global_mouse_position() - size * 0.5
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("put_one_item"):
-		if InventoryManager.picked_item != null:
-			get_viewport().set_input_as_handled()
+	var put_one := event.is_action_pressed("put_one_item")
+	if not put_one and not event.is_action_pressed("pickup_item"): return
 	
-	if not event.is_action_pressed("pickup_item"): return
 	var item := InventoryManager.picked_item_entry
 	if item == null: return
+	get_viewport().set_input_as_handled()
 	
-	var containers := get_tree().get_nodes_in_group("inventory container")
+	var container := _get_hovered_container()
 	
-	var container: InventoryContainer = null
-	for c: InventoryContainer in containers:
-		if c != null and c.is_mouse_inside():
-			container = c
-			break
-	
-	if container == null:
+	if put_one:
+		if container != null and container.try_drop(item, true):
+			_finish_moving()
+	elif container == null:
 		InventoryManager.cancel_moving_item()
 		queue_free()
-	elif container.try_drop_item(item):
-		InventoryManager.put_down_item()
-		queue_free()
-	get_viewport().set_input_as_handled()
+	elif container.try_drop(item):
+		_finish_moving()
+
+func _get_hovered_container() -> InventoryContainer:
+	for c: InventoryContainer in get_tree().get_nodes_in_group("inventory container"):
+		if c.is_mouse_inside():
+			return c
+	return null
+
+func _finish_moving() -> void:
+	InventoryManager.put_down_item()
+	queue_free()
 
 func setup(item: ItemEntry, cell_size: int) -> void:
 	texture = item.texture
