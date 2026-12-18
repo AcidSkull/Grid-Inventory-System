@@ -19,13 +19,16 @@ layout_mode = 2
 layout_mode = 2
 bbcode_enabled = true
 fit_content = true
+scroll_active = false
 autowrap_mode = 0
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1817018890]
 layout_mode = 2
 
-[node name="DescriptionLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=807907925]
+[node name="DescriptionLabel" type="Label" parent="VBoxContainer" unique_id=181931591]
+custom_minimum_size = Vector2(300, 50)
+custom_maximum_size = Vector2(300, 300)
 layout_mode = 2
-bbcode_enabled = true
-fit_content = true
-autowrap_mode = 0
+autowrap_mode = 3
+text_overrun_behavior = 5
+max_lines_visible = 5

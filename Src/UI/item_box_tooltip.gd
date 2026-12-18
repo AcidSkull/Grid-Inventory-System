@@ -1,7 +1,7 @@
 extends MarginContainer
 
 @onready var name_label: RichTextLabel = $VBoxContainer/NameLabel
-@onready var description_label: RichTextLabel = $VBoxContainer/DescriptionLabel
+@onready var description_label: Label = $VBoxContainer/DescriptionLabel
 
 var _name_text := ""
 var _description_text := ""

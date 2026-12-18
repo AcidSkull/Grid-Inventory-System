@@ -32,7 +32,6 @@ layout_mode = 2
 
 [node name="TitleLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=421724105]
 layout_mode = 2
-size_flags_vertical = 3
 bbcode_enabled = true
 fit_content = true
 
@@ -40,8 +39,11 @@ fit_content = true
 layout_mode = 2
 
 [node name="DescriptionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1455616149]
+custom_minimum_size = Vector2(350, 1)
+custom_maximum_size = Vector2(-1, 300)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 3
+size_flags_vertical = 2
 bbcode_enabled = true
 fit_content = true
 
