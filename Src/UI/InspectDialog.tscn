@@ -49,8 +49,13 @@ fit_content = true
 layout_mode = 2
 alignment = 2
 
+[node name="ActionButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=704958097]
+layout_mode = 2
+size_flags_horizontal = 2
+
 [node name="CloseButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=680186483]
 layout_mode = 2
+size_flags_horizontal = 10
 text = "Close"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
