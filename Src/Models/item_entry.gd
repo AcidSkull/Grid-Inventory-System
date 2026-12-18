@@ -38,6 +38,9 @@ var value: int:
 var max_quantity: int:
 	get():
 		return item.max_quantity
+var description: String:
+	get():
+		return item.description
 
 func _init(item_to_set: Item, start_quantity: int = 1) -> void:
 	item = item_to_set

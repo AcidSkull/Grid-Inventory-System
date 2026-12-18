@@ -7,6 +7,7 @@ oversampling_override = 1.0
 title = "Pick amount"
 initial_position = 1
 visible = true
+unresizable = true
 script = ExtResource("1_pu6a1")
 
 [node name="SpinBox" type="SpinBox" parent="." unique_id=963704994]

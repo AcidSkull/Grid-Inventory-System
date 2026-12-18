@@ -13,3 +13,4 @@ enum EquipSlot { NONE, HEAD, CHEST, LEGS, FEET, HANDS, MAIN_HAND, OFF_HAND, RING
 @export var value: int = 1
 @export var max_quantity: int = 1
 @export var action: ItemAction = null
+@export_multiline() var description: String = ""

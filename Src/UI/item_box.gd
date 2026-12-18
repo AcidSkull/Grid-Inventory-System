@@ -5,6 +5,7 @@ signal item_picked_up(item: ItemBox)
 
 @export var tooltip_scene: PackedScene
 @export var input_dialog_scene: PackedScene
+@export var inspect_dialog_scene: PackedScene
 
 @onready var quantity_label: Label = $QuantityLabel
 @onready var context_menu: MenuButton = $ContextMenu
@@ -49,6 +50,8 @@ func _build_context_menu() -> void:
 func pick_up() -> void:
 	item_picked_up.emit(self)
 	hide()
+	if is_instance_valid(InspectDialog.current_instance):
+		InspectDialog.current_instance.queue_free()
 
 func _update_quantity_label() -> void:
 	if held_item.quantity > 1:
@@ -79,7 +82,9 @@ func _on_context_menu_pressed(id: int) -> void:
 			dialog.get_amount.connect(_split_stack)
 			dialog.setup("Split stack", held_item.quantity - 1, 1)
 		3:
-			pass
+			var dialog := inspect_dialog_scene.instantiate()
+			add_child(dialog)
+			dialog.setup(held_item)
 		4:
 			if held_item.quantity > 1:
 				var dialog := _create_input_dialog()
