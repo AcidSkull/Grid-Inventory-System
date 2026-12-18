@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b4anyv1r33hi4"]
+
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/Models/item.gd" id="1_vkprx"]
+[ext_resource type="Texture2D" uid="uid://b48wxyqsqb2mx" path="res://Assets/GoldChestplate.png" id="2_rey4h"]
+
+[resource]
+script = ExtResource("1_vkprx")
+texture = ExtResource("2_rey4h")
+name = "Gold Chestplate"
+width = 2
+height = 2
+type = 1
+equip_slot = 2
+value = 500
+description = "A chestplate for the best infantry. Highly likehood of dying in first five minutes of battle."
+metadata/_custom_type_script = "uid://chragy60v850o"

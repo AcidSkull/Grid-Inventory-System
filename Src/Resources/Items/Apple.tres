@@ -13,11 +13,10 @@ metadata/_custom_type_script = "uid://bpip2vyc8hukb"
 script = ExtResource("1_g35gp")
 texture = ExtResource("2_f8yn4")
 name = "Apple"
-width = null
-height = null
 type = 2
-value = null
+value = 2
 max_quantity = 5
 action = SubResource("Resource_sw8t4")
-description = "An apple a day keep doctor away"
+description = "An apple a day keep doctor away.
+"
 metadata/_custom_type_script = "uid://chragy60v850o"

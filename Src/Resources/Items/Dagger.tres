@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://co4a1xik7fgia"]
+
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/Models/item.gd" id="1_vqpbk"]
+[ext_resource type="Texture2D" uid="uid://bqnbgvww1wrbm" path="res://Assets/Dagger.png" id="2_vqpbk"]
+
+[resource]
+script = ExtResource("1_vqpbk")
+texture = ExtResource("2_vqpbk")
+name = "Dagger"
+height = 2
+type = 0
+equip_slot = 6
+value = 15
+description = "The most common dagger you can find in every nook and cranny."
+metadata/_custom_type_script = "uid://chragy60v850o"

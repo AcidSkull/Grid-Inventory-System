@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dubp6js0gjg57"]
+
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/Models/item.gd" id="2_34f14"]
+[ext_resource type="Texture2D" uid="uid://dyl3bufptfk66" path="res://Assets/Paper.png" id="2_vbi4n"]
+
+[resource]
+script = ExtResource("2_34f14")
+texture = ExtResource("2_vbi4n")
+name = "Ancient Text"
+type = 3
+description = "1 Nor is it to be thought that man is either the oldest or the last of earth’s masters, or that the common bulk of life and substance walks alone.
+
+2 The Old Ones were, the Old Ones are, and the Old Ones shall be. 3 Not in the spaces we know, but between them, They walk serene and primal, undimensioned and to us unseen.
+
+4Yog-Sothoth knows the gate. Yog-Sothoth is the gate. Yog-Sothoth is the key and guardian of the gate. 5 Past, present, future, all are one in Yog-Sothoth. 6 He knows where the Old Ones broke through of old, and where They shall break through again. 7 He knows where They have trod earth’s fields, and where They still tread them, and why no one can behold Them as They tread.
+
+8 By Their smell can men sometimes know Them near, but of Their semblance can no man know, saving only in the features of those They have begotten on mankind; 9 and of those are there many sorts, differing in likeness from man’s truest eidolon to that shape without sight or substance which is Them.
+
+10 They walk unseen and foul in lonely places where the Words have been spoken and the Rites howled through at their Seasons. 11 The wind gibbers with Their voices, and the earth mutters with Their consciousness. 12 They bend the forest and crush the city, yet may not forest or city behold the hand that smites. 13 Kadath in the cold waste hath known Them, and what man knows Kadath? 14 The ice desert of the South and the sunken isles of Ocean hold stones whereon Their seal is engraven, but who hath seen the deep frozen city or the sealed tower long garlanded with seaweed and barnacles? 15 Great Cthulhu is Their cousin, yet can he spy Them only dimly. 16 Iä! Shub-Niggurath!"
+metadata/_custom_type_script = "uid://chragy60v850o"

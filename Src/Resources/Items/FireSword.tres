@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cfcr8q2mj7c0c"]
+
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/Models/item.gd" id="1_i0qbx"]
+[ext_resource type="Texture2D" uid="uid://diussq34s7owp" path="res://Assets/FireSword.png" id="2_i0qbx"]
+
+[resource]
+script = ExtResource("1_i0qbx")
+texture = ExtResource("2_i0qbx")
+name = "Fire Sword"
+height = 3
+type = 0
+equip_slot = 6
+value = 250
+description = "The most common sword you can find in every nook and cranny but with fire enchant. Looks cool."
+metadata/_custom_type_script = "uid://chragy60v850o"

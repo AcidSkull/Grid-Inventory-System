@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://djngl6jok8pch"]
+
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/Models/item.gd" id="1_5brsb"]
+[ext_resource type="Texture2D" uid="uid://b24xtu51nt88p" path="res://Assets/BronzeChestplate.png" id="2_3d7am"]
+
+[resource]
+script = ExtResource("1_5brsb")
+texture = ExtResource("2_3d7am")
+name = "Bronze Chestplate"
+width = 2
+height = 2
+type = 1
+equip_slot = 2
+value = 25
+description = "Even poorer versi on of metal chestplate. Just throw this away.
+"
+metadata/_custom_type_script = "uid://chragy60v850o"
