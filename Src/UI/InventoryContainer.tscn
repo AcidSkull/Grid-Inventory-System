@@ -5,8 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://blgq4ik2qagb6" path="res://Src/UI/ItemBox.tscn" id="3_aq4bk"]
 [ext_resource type="PackedScene" uid="uid://bulv64maweci8" path="res://Src/UI/ItemCursor.tscn" id="4_hm1sw"]
 
-[node name="InventoryContainer" type="Control" unique_id=1371313611 groups=["inventory container"]]
-layout_mode = 3
+[node name="InventoryContainer" type="MarginContainer" unique_id=962658227 groups=["inventory container"]]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,14 +18,10 @@ item_cursor = ExtResource("4_hm1sw")
 default_color = Color(1, 1, 1, 1)
 
 [node name="CellGrid" type="GridContainer" parent="." unique_id=326529750]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 10
 
 [node name="ItemLayer" type="Control" parent="." unique_id=1250199627]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2

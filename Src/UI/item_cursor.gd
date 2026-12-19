@@ -44,6 +44,7 @@ func _finish_moving() -> void:
 func setup(item: ItemEntry, cell_size: int) -> void:
 	texture = item.texture
 	size = Vector2(item.width, item.height) * cell_size
+	custom_maximum_size = Vector2(item.width, item.height) * cell_size
 	item.update.connect(_update_quantity.bind(item))
 	_update_quantity(item)
 

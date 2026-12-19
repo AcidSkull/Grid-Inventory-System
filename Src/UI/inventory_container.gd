@@ -1,5 +1,5 @@
 @tool
-extends Control
+extends MarginContainer
 class_name InventoryContainer
 
 @export_category("Inventory scenes")
