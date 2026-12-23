@@ -139,3 +139,4 @@ func load_from_array(inv: Array) -> void:
 		var item := ItemEntry.new(InventoryManager.get_item(item_dict["name"]))
 		item.quantity = item_dict["quantity"]
 		place_item(item, Vector2i(item_dict["row"], item_dict["col"]))
+	contents_changed.emit()

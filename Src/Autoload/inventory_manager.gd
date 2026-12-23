@@ -7,7 +7,9 @@ var picked_inventory: InventoryData
 var items: Dictionary = {}
 
 var player_inventory: InventoryData = preload("uid://d04yphajvry6o")
-var storage_inventory: InventoryData = null
+var storage_inventory: InventoryData = preload("uid://bbj7wf2qfwacq")
+var storage_inventories: Dictionary = {}
+var current_storage_id: String = ""
 
 func _ready() -> void:
 	items = _load_resources_from_folder_to_dict("res://Src/Resources/Items/")
@@ -57,3 +59,18 @@ func cancel_moving_item() -> void:
 func add_to_player_inventory(item_name: String, qunatity: int = 1) -> void:
 	var item := get_item(item_name)
 	player_inventory.add_item(item, qunatity)
+
+func open_storage(storage_id: String) -> void:
+	if storage_id == current_storage_id: return
+	
+	close_storage()
+	current_storage_id = storage_id
+	
+	var item_arr: Array = storage_inventories.get(storage_id, [])
+	storage_inventory.load_from_array(item_arr.duplicate(true))
+
+func close_storage() -> void:
+	if current_storage_id == "": return
+	
+	storage_inventories[current_storage_id] = storage_inventory.save_to_array().duplicate(true)
+	current_storage_id = ""

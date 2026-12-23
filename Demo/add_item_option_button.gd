@@ -1,6 +1,6 @@
 extends OptionButton
 
-@onready var button: Button = $"../Button"
+@onready var button: Button = $"../AddItemButton"
 
 func _ready() -> void:
 	var items := InventoryManager.items

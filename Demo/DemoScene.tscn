@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c587rah7cc8jm" path="res://Src/UI/InventoryContainer.tscn" id="1_sat1r"]
 [ext_resource type="Script" uid="uid://ygxmds3ebjkt" path="res://Src/Models/inventory_data.gd" id="2_xyt33"]
-[ext_resource type="Script" uid="uid://ba0vk43o2uvma" path="res://Demo/option_button.gd" id="3_4pecq"]
-[ext_resource type="Script" uid="uid://donhld7liw6wk" path="res://Demo/button.gd" id="3_y72vu"]
+[ext_resource type="Script" uid="uid://ba0vk43o2uvma" path="res://Demo/add_item_option_button.gd" id="3_4pecq"]
+[ext_resource type="Script" uid="uid://donhld7liw6wk" path="res://Demo/add_item_button.gd" id="3_y72vu"]
+[ext_resource type="Script" uid="uid://c12lpnepblfpq" path="res://Demo/open_inventory_button.gd" id="5_g31xe"]
+[ext_resource type="Script" uid="uid://qp2f6p1fbjdu" path="res://Demo/open_chest_button.gd" id="6_t722c"]
 
 [sub_resource type="Resource" id="Resource_0kn58"]
 script = ExtResource("2_xyt33")
@@ -30,11 +32,27 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="StorageInventory" parent="InventoryMenu/MarginContainer/VBoxContainer" unique_id=1342050323 instance=ExtResource("1_sat1r")]
+[node name="TabContainer" type="TabContainer" parent="InventoryMenu/MarginContainer/VBoxContainer" unique_id=1057882964]
 layout_mode = 2
+current_tab = 0
+tabs_visible = false
+
+[node name="EquipmentPlaceholder" type="MarginContainer" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=2056989390]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Label" type="Label" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer/EquipmentPlaceholder" unique_id=753058402]
+layout_mode = 2
+text = "Equipment Placeholder"
+
+[node name="StorageInventory" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=1342050323 instance=ExtResource("1_sat1r")]
+visible = false
+layout_mode = 2
+inventory_type = 2
 inventory = SubResource("Resource_0kn58")
 preview_width = 5
 preview_height = 10
+metadata/_tab_index = 1
 
 [node name="HSeparator" type="HSeparator" parent="InventoryMenu/MarginContainer/VBoxContainer" unique_id=130918974]
 layout_mode = 2
@@ -68,35 +86,39 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Button" type="Button" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1620500315]
+[node name="AddItemButton" type="Button" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1620500315]
 texture_filter = 1
 layout_mode = 2
 text = "Add Item"
 script = ExtResource("3_y72vu")
 
-[node name="OptionButton" type="OptionButton" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2081858210]
+[node name="AddItemOptionButton" type="OptionButton" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2081858210]
 texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("3_4pecq")
 
-[node name="Button" type="Button" parent="TestPanel/MarginContainer/VBoxContainer" unique_id=1286468382]
+[node name="OpenInventoryButton" type="Button" parent="TestPanel/MarginContainer/VBoxContainer" unique_id=1286468382]
 layout_mode = 2
 text = "Open Inventory"
+script = ExtResource("5_g31xe")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="TestPanel/MarginContainer/VBoxContainer" unique_id=670162315]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2013448481]
+[node name="OpenChestButton" type="Button" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2013448481]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Open Chest"
+script = ExtResource("6_t722c")
 
-[node name="OptionButton" type="OptionButton" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=753564616]
+[node name="ChestIdSpinBox" type="SpinBox" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=714751948]
 layout_mode = 2
 
-[node name="Button2" type="Button" parent="TestPanel/MarginContainer/VBoxContainer" unique_id=1252119260]
+[node name="OpenShopButton" type="Button" parent="TestPanel/MarginContainer/VBoxContainer" unique_id=1252119260]
 layout_mode = 2
 text = "Open Shop"
 
-[connection signal="pressed" from="TestPanel/MarginContainer/VBoxContainer/HBoxContainer/Button" to="TestPanel/MarginContainer/VBoxContainer/HBoxContainer/Button" method="_on_pressed"]
+[connection signal="pressed" from="TestPanel/MarginContainer/VBoxContainer/HBoxContainer/AddItemButton" to="TestPanel/MarginContainer/VBoxContainer/HBoxContainer/AddItemButton" method="_on_pressed"]
+[connection signal="pressed" from="TestPanel/MarginContainer/VBoxContainer/OpenInventoryButton" to="TestPanel/MarginContainer/VBoxContainer/OpenInventoryButton" method="_on_pressed"]
+[connection signal="pressed" from="TestPanel/MarginContainer/VBoxContainer/HBoxContainer2/OpenChestButton" to="TestPanel/MarginContainer/VBoxContainer/HBoxContainer2/OpenChestButton" method="_on_pressed"]

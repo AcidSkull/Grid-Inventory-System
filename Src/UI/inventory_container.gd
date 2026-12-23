@@ -46,6 +46,8 @@ func _ready() -> void:
 	match inventory_type:
 		inv_type.PLAYER:
 			inventory = InventoryManager.player_inventory
+		inv_type.STORAGE:
+			inventory = InventoryManager.storage_inventory
 	
 	if inventory == null: return
 	
@@ -75,7 +77,6 @@ func _build_cells(rows: int, cols: int) -> void:
 	
 	for i in range(rows * cols):
 		cell_grid.add_child(inventory_cell_scene.instantiate())
-	
 
 func _paint_area(origin: Vector2i, w: int, h: int, color: Color) -> void:
 	for dx in range(w):

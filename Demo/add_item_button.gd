@@ -1,6 +1,6 @@
 extends Button
 
-@onready var option_button: OptionButton = $"../OptionButton"
+@onready var option_button: OptionButton = $"../AddItemOptionButton"
 
 var item_name: String = "Apple"
 
