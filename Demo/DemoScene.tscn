@@ -33,6 +33,8 @@ theme_override_constants/separation = 24
 [node name="StorageInventory" parent="InventoryMenu/MarginContainer/VBoxContainer" unique_id=1342050323 instance=ExtResource("1_sat1r")]
 layout_mode = 2
 inventory = SubResource("Resource_0kn58")
+preview_width = 5
+preview_height = 10
 
 [node name="HSeparator" type="HSeparator" parent="InventoryMenu/MarginContainer/VBoxContainer" unique_id=130918974]
 layout_mode = 2
@@ -40,6 +42,8 @@ layout_mode = 2
 [node name="PlayerInventory" parent="InventoryMenu/MarginContainer/VBoxContainer" unique_id=1371313611 instance=ExtResource("1_sat1r")]
 layout_mode = 2
 inventory_type = 1
+preview_width = 10
+preview_height = 10
 
 [node name="TestPanel" type="PanelContainer" parent="." unique_id=393253021]
 anchors_preset = 11
@@ -67,7 +71,7 @@ theme_override_constants/separation = 16
 [node name="Button" type="Button" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1620500315]
 texture_filter = 1
 layout_mode = 2
-text = "Add item"
+text = "Add Item"
 script = ExtResource("3_y72vu")
 
 [node name="OptionButton" type="OptionButton" parent="TestPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2081858210]

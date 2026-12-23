@@ -19,6 +19,16 @@ class_name InventoryContainer
 		notify_property_list_changed()
 @export var inventory: InventoryData
 
+@export_category("Testing")
+@export var preview_width: int = 0:
+	set(new_value):
+		preview_width = new_value
+		_build_cells(preview_width, preview_height)
+@export var preview_height: int = 0:
+	set(new_value):
+		preview_height = new_value
+		_build_cells(preview_width, preview_height)
+
 @onready var cell_grid: GridContainer = $CellGrid
 @onready var item_layer: Control = $ItemLayer
 
@@ -29,7 +39,9 @@ enum inv_type{
 }
 
 func _ready() -> void:
-	if Engine.is_editor_hint(): return
+	if Engine.is_editor_hint():
+		_build_cells(preview_width, preview_height)
+		return
 	
 	match inventory_type:
 		inv_type.PLAYER:
@@ -38,8 +50,7 @@ func _ready() -> void:
 	if inventory == null: return
 	
 	cell_grid.columns = inventory.cols
-	for i in range(inventory.rows * inventory.cols):
-		cell_grid.add_child(inventory_cell_scene.instantiate())
+	_build_cells(inventory.rows, inventory.cols)
 	
 	inventory.contents_changed.connect(_refresh)
 	inventory.setup_cells()
@@ -58,6 +69,13 @@ func _process(_delta: float) -> void:
 	var origin := _get_drop_origin(item)
 	var can_drop := inventory.check_for_stack_target(item, origin) != null or inventory.can_place_item_here(item, origin)
 	_paint_area(origin, item.width, item.height, available_color if can_drop else occupied_color)
+
+func _build_cells(rows: int, cols: int) -> void:
+	if inventory_cell_scene == null or cell_grid == null or rows <= 0 or cols <= 0: return
+	
+	for i in range(rows * cols):
+		cell_grid.add_child(inventory_cell_scene.instantiate())
+	
 
 func _paint_area(origin: Vector2i, w: int, h: int, color: Color) -> void:
 	for dx in range(w):
