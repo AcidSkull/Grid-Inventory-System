@@ -32,7 +32,7 @@ func _input(event: InputEvent) -> void:
 		_finish_moving()
 
 func _get_hovered_container() -> InventoryContainer:
-	for c: InventoryContainer in get_tree().get_nodes_in_group("inventory container"):
+	for c: InventoryContainer in get_tree().get_nodes_in_group("InventoryContainer"):
 		if c.is_mouse_inside():
 			return c
 	return null

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b41hrmfpc4j54"]
+
+[ext_resource type="Script" uid="uid://c255d7a6gwi7o" path="res://Src/UI/equipment_slot.gd" id="1_31ki1"]
+
+[node name="EquipmentSlot" type="TextureRect" unique_id=1835203677]
+texture_filter = 1
+stretch_mode = 2
+script = ExtResource("1_31ki1")

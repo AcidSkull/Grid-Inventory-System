@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://blgq4ik2qagb6" path="res://Src/UI/ItemBox.tscn" id="3_aq4bk"]
 [ext_resource type="PackedScene" uid="uid://bulv64maweci8" path="res://Src/UI/ItemCursor.tscn" id="4_hm1sw"]
 
-[node name="InventoryContainer" type="MarginContainer" unique_id=962658227 groups=["inventory container"]]
+[node name="InventoryContainer" type="MarginContainer" unique_id=962658227 groups=["InventoryContainer"]]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

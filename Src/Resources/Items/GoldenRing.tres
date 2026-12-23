@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cx7favg3w6dmo"]
+
+[ext_resource type="Script" uid="uid://chragy60v850o" path="res://Src/Models/item.gd" id="1_ekukv"]
+[ext_resource type="Texture2D" uid="uid://c573g7cdhvkvn" path="res://Assets/GoldenRing.png" id="2_a3stb"]
+
+[resource]
+script = ExtResource("1_ekukv")
+texture = ExtResource("2_a3stb")
+name = "Golden Ring"
+type = 1
+equip_slot = 8
+value = 500
+description = "A golden ring made out of gold."
+metadata/_custom_type_script = "uid://chragy60v850o"
