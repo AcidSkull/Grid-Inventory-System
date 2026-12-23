@@ -113,3 +113,29 @@ func _on_split(item: ItemEntry, new_stack_quantity: int) -> void:
 	item.quantity -= new_stack_quantity
 	contents_changed.emit()
 	
+
+func save_to_array() -> Array:
+	var inv := []
+	var seen := {}
+	
+	for y in range(rows):
+		for x in range(cols):
+			var item = cells[x][y]
+			if item == null or seen.has(item): continue
+			
+			seen[item] = true
+			inv.append({
+				"name" : item.name,
+				"row" : x,
+				"col" : y,
+				"quantity" : item.quantity
+			})
+	
+	return inv
+
+func load_from_array(inv: Array) -> void:
+	setup_cells()
+	for item_dict in inv:
+		var item := ItemEntry.new(InventoryManager.get_item(item_dict["name"]))
+		item.quantity = item_dict["quantity"]
+		place_item(item, Vector2i(item_dict["row"], item_dict["col"]))
