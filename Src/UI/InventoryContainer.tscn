@@ -19,9 +19,11 @@ default_color = Color(1, 1, 1, 1)
 
 [node name="CellGrid" type="GridContainer" parent="." unique_id=326529750]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 10
 
 [node name="ItemLayer" type="Control" parent="." unique_id=1250199627]
 layout_mode = 2
+mouse_filter = 2
