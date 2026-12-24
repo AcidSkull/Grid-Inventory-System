@@ -32,7 +32,7 @@ class_name InventoryContainer
 @onready var cell_grid: GridContainer = $CellGrid
 @onready var item_layer: Control = $ItemLayer
 
-const CELL_SIZE := 32
+var CELL_SIZE: int = InventoryManager.CELL_SIZE
 
 enum inv_type{
 	NONE, PLAYER, STORAGE

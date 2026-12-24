@@ -4,6 +4,7 @@ var picked_item: ItemBox
 var picked_item_entry: ItemEntry
 var picked_inventory: InventoryData
 
+const CELL_SIZE: int = 32
 var items: Dictionary = {}
 
 var player_inventory: InventoryData = preload("uid://d04yphajvry6o")

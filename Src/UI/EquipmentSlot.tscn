@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://b41hrmfpc4j54"]
 
 [ext_resource type="Script" uid="uid://c255d7a6gwi7o" path="res://Src/UI/equipment_slot.gd" id="1_31ki1"]
+[ext_resource type="PackedScene" uid="uid://blgq4ik2qagb6" path="res://Src/UI/ItemBox.tscn" id="2_sb2px"]
+[ext_resource type="PackedScene" uid="uid://bulv64maweci8" path="res://Src/UI/ItemCursor.tscn" id="3_27okp"]
 
 [node name="EquipmentSlot" type="TextureRect" unique_id=1835203677 groups=["Item Drop Target"]]
 texture_filter = 1
 stretch_mode = 2
 script = ExtResource("1_31ki1")
+item_scene = ExtResource("2_sb2px")
+item_cursor = ExtResource("3_27okp")

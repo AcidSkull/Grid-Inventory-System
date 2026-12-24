@@ -52,6 +52,7 @@ theme_override_constants/separation = 0
 [node name="MainHand" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer/EquipmentContainer/HBoxContainer" unique_id=1835203677 instance=ExtResource("8_ypeyx")]
 layout_mode = 2
 texture = ExtResource("2_ypeyx")
+slot_type = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer/EquipmentContainer/HBoxContainer" unique_id=2139294680]
 layout_mode = 2
@@ -60,6 +61,7 @@ theme_override_constants/separation = 0
 [node name="Chest" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer/EquipmentContainer/HBoxContainer/VBoxContainer" unique_id=1587817414 instance=ExtResource("8_ypeyx")]
 layout_mode = 2
 texture = ExtResource("3_rufrt")
+slot_type = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer/EquipmentContainer/HBoxContainer/VBoxContainer" unique_id=858747264]
 layout_mode = 2
@@ -68,10 +70,12 @@ theme_override_constants/separation = 0
 [node name="LeftRing" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer/EquipmentContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1932750003 instance=ExtResource("8_ypeyx")]
 layout_mode = 2
 texture = ExtResource("4_gk3mf")
+slot_type = 8
 
 [node name="RightRing" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer/EquipmentContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=993998226 instance=ExtResource("8_ypeyx")]
 layout_mode = 2
 texture = ExtResource("4_gk3mf")
+slot_type = 8
 
 [node name="StorageInventory" parent="InventoryMenu/MarginContainer/VBoxContainer/TabContainer" unique_id=1342050323 instance=ExtResource("1_sat1r")]
 visible = false
