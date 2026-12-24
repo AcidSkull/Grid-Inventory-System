@@ -28,14 +28,14 @@ func _input(event: InputEvent) -> void:
 	elif container == null:
 		InventoryManager.cancel_moving_item()
 		queue_free()
-	elif container.try_drop(item):
+	elif container.has_method("try_drop") and container.try_drop(item):
 		_finish_moving()
 
-func _get_hovered_container() -> InventoryContainer:
-	for c: InventoryContainer in get_tree().get_nodes_in_group("InventoryContainer"):
-		if c.is_mouse_inside() and c.visible:
-			return c
-	return null
+func _get_hovered_container() -> Control:
+	var container := get_viewport().gui_get_hovered_control()
+	if container == null or not container.is_in_group("Item Drop Target"):
+		return null
+	return container
 
 func _finish_moving() -> void:
 	InventoryManager.put_down_item()

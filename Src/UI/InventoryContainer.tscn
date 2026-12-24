@@ -5,12 +5,13 @@
 [ext_resource type="PackedScene" uid="uid://blgq4ik2qagb6" path="res://Src/UI/ItemBox.tscn" id="3_aq4bk"]
 [ext_resource type="PackedScene" uid="uid://bulv64maweci8" path="res://Src/UI/ItemCursor.tscn" id="4_hm1sw"]
 
-[node name="InventoryContainer" type="MarginContainer" unique_id=962658227 groups=["InventoryContainer"]]
+[node name="InventoryContainer" type="MarginContainer" unique_id=962658227 groups=["Item Drop Target"]]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 script = ExtResource("1_0km2n")
 inventory_cell_scene = ExtResource("2_hfb7s")
 item_scene = ExtResource("3_aq4bk")
