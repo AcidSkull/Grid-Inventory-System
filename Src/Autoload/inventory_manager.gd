@@ -1,8 +1,12 @@
 extends Node
 
+signal equiped(item: ItemEntry)
+signal unequipped(item: ItemEntry)
+
 var picked_item: ItemBox
 var picked_item_entry: ItemEntry
 var picked_inventory: InventoryData
+var picked_slot: String = ""
 
 const CELL_SIZE: int = 32
 var items: Dictionary = {}
@@ -44,12 +48,20 @@ func pick_up_item(item: ItemBox, inventory: InventoryData) -> void:
 	picked_item_entry = item.held_item
 	picked_inventory = inventory
 
+func pick_up_equiped_item(item: ItemBox, slot: String) -> void:
+	picked_item = item
+	picked_item_entry = item.held_item
+	picked_slot = slot
+
 func put_down_item() -> void:
 	picked_item_entry = null
 	picked_inventory = null
 	if is_instance_valid(picked_item):
 		picked_item.queue_free()
 	picked_item = null
+	if picked_slot != "":
+		unequip_item(picked_slot)
+		picked_slot = ""
 
 func cancel_moving_item() -> void:
 	picked_item_entry = null
@@ -57,6 +69,7 @@ func cancel_moving_item() -> void:
 	if is_instance_valid(picked_item):
 		picked_item.show()
 	picked_item = null
+	picked_slot = ""
 
 func add_to_player_inventory(item_name: String, qunatity: int = 1) -> void:
 	var item := get_item(item_name)
@@ -76,3 +89,12 @@ func close_storage() -> void:
 	
 	storage_inventories[current_storage_id] = storage_inventory.save_to_array()
 	current_storage_id = ""
+
+func equip_item(key: String, item: ItemEntry) -> void:
+	equipment[key] = item
+	if item != null:
+		equiped.emit(item)
+
+func unequip_item(key: String) -> void:
+	unequipped.emit(equipment[key])
+	equipment[key] = null

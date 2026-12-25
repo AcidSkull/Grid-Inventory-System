@@ -144,7 +144,9 @@ func try_drop(item: ItemEntry, one := false) -> bool:
 	else:
 		var placed := ItemEntry.new(item.item, 1) if one else item
 		if not inventory.can_place_item_here(placed, origin): return false
-		if not one: InventoryManager.picked_inventory.remove_item(item)
+		if not one and InventoryManager.picked_inventory != null:
+			InventoryManager.picked_inventory.remove_item(item)
+		
 		inventory.place_item(placed, origin)
 		_place_item_scene(placed, origin.x, origin.y)
 		if not one: return true
@@ -152,5 +154,6 @@ func try_drop(item: ItemEntry, one := false) -> bool:
 	item.quantity -= moved
 	
 	if item.quantity > 0: return false
-	InventoryManager.picked_inventory.remove_item(item)
+	if not one and InventoryManager.picked_inventory != null:
+		InventoryManager.picked_inventory.remove_item(item)
 	return true
