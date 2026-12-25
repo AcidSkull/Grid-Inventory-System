@@ -56,6 +56,8 @@ func pick_up() -> void:
 	hide()
 	if is_instance_valid(InspectDialog.current_instance):
 		InspectDialog.current_instance.queue_free()
+	if held_item.equip_slot != Item.EquipSlot.NONE:
+		InventoryManager.highlight_equipment.emit(held_item.equip_slot)
 
 func _update_quantity_label() -> void:
 	if held_item.quantity > 1:

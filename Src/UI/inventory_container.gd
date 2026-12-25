@@ -158,5 +158,5 @@ func try_drop(item: ItemEntry, one := false) -> bool:
 		InventoryManager.remove_from_source()
 	return true
 
-func _on_wear_requested(item: ItemBox) -> void:
+func _on_wear_requested(_item: ItemBox) -> void:
 	pass

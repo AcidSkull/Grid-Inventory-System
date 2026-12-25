@@ -3,6 +3,9 @@ extends Node
 signal equiped(item: ItemEntry)
 signal unequipped(item: ItemEntry)
 
+@warning_ignore("unused_signal") signal highlight_equipment(type: Item.EquipSlot)
+signal clear_highlight_equipment
+
 var picked_item: ItemBox
 var picked_item_entry: ItemEntry
 var picked_inventory: InventoryData
@@ -60,6 +63,7 @@ func put_down_item() -> void:
 	picked_item_entry = null
 	picked_inventory = null
 	picked_slot = ""
+	clear_highlight_equipment.emit()
 
 func cancel_moving_item() -> void:
 	picked_item_entry = null
@@ -68,6 +72,7 @@ func cancel_moving_item() -> void:
 		picked_item.show()
 	picked_item = null
 	picked_slot = ""
+	clear_highlight_equipment.emit()
 
 func add_to_player_inventory(item_name: String, qunatity: int = 1) -> void:
 	var item := get_item(item_name)
