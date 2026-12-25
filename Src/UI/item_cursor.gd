@@ -23,7 +23,7 @@ func _input(event: InputEvent) -> void:
 	var container := _get_hovered_container()
 	
 	if put_one:
-		if container != null and container.try_drop(item, true):
+		if container != null and not container is EquipmentSlot and container.try_drop(item, true):
 			_finish_moving()
 	elif container == null:
 		InventoryManager.cancel_moving_item()

@@ -114,6 +114,7 @@ func _place_item_scene(item: ItemEntry, x: int, y: int) -> void:
 	item_layer.add_child(new_item_scene)
 	new_item_scene.setup(item, x, y, CELL_SIZE)
 	new_item_scene.item_picked_up.connect(_on_item_picked_up)
+	new_item_scene.wear_requested.connect(_on_wear_requested)
 
 func is_mouse_inside() -> bool:
 	return cell_grid.get_global_rect().has_point(get_global_mouse_position())
@@ -144,8 +145,7 @@ func try_drop(item: ItemEntry, one := false) -> bool:
 	else:
 		var placed := ItemEntry.new(item.item, 1) if one else item
 		if not inventory.can_place_item_here(placed, origin): return false
-		if not one and InventoryManager.picked_inventory != null:
-			InventoryManager.picked_inventory.remove_item(item)
+		if not one: InventoryManager.remove_from_source()
 		
 		inventory.place_item(placed, origin)
 		_place_item_scene(placed, origin.x, origin.y)
@@ -154,6 +154,9 @@ func try_drop(item: ItemEntry, one := false) -> bool:
 	item.quantity -= moved
 	
 	if item.quantity > 0: return false
-	if not one and InventoryManager.picked_inventory != null:
-		InventoryManager.picked_inventory.remove_item(item)
+	if not one:
+		InventoryManager.remove_from_source()
 	return true
+
+func _on_wear_requested(item: ItemBox) -> void:
+	pass

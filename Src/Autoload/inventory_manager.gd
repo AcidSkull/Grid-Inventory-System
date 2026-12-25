@@ -54,14 +54,12 @@ func pick_up_equiped_item(item: ItemBox, slot: String) -> void:
 	picked_slot = slot
 
 func put_down_item() -> void:
-	picked_item_entry = null
-	picked_inventory = null
 	if is_instance_valid(picked_item):
 		picked_item.queue_free()
 	picked_item = null
-	if picked_slot != "":
-		unequip_item(picked_slot)
-		picked_slot = ""
+	picked_item_entry = null
+	picked_inventory = null
+	picked_slot = ""
 
 func cancel_moving_item() -> void:
 	picked_item_entry = null
@@ -92,9 +90,20 @@ func close_storage() -> void:
 
 func equip_item(key: String, item: ItemEntry) -> void:
 	equipment[key] = item
-	if item != null:
-		equiped.emit(item)
+	item.remove.connect(unequip_item.bind(key))
+	equiped.emit(item)
 
 func unequip_item(key: String) -> void:
-	unequipped.emit(equipment[key])
-	equipment[key] = null
+	var item: ItemEntry = equipment.get(key)
+	if item == null: return
+	item.remove.disconnect(unequip_item.bind(key))
+	equipment.erase(key)
+	unequipped.emit(item)
+
+func remove_from_source() -> void:
+	if picked_inventory != null:
+		picked_inventory.remove_item(picked_item_entry)
+	elif picked_slot != "":
+		unequip_item(picked_slot)
+	picked_inventory = null
+	picked_slot = ""

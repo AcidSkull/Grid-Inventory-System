@@ -2,6 +2,7 @@ extends TextureRect
 class_name ItemBox
 
 signal item_picked_up(item: ItemBox)
+signal wear_requested(box: ItemBox)
 
 @export var tooltip_scene: PackedScene
 @export var input_dialog_scene: PackedScene
@@ -38,7 +39,7 @@ func _build_context_menu() -> void:
 	var action_list := context_menu.get_popup()
 	action_list.clear()
 	
-	if held_item.equip_slot != Item.EquipSlot.NONE:
+	if held_item.equip_slot != Item.EquipSlot.NONE and not get_parent() is EquipmentSlot:
 		action_list.add_item("Wear", 0)
 	
 	if held_item.action != null:
@@ -77,7 +78,7 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 func _on_context_menu_pressed(id: int) -> void:
 	match id:
 		0:
-			pass
+			wear_requested.emit(self)
 		1:
 			held_item.execute_action()
 		2:
