@@ -39,17 +39,20 @@ func _build_context_menu() -> void:
 	var action_list := context_menu.get_popup()
 	action_list.clear()
 	
-	if held_item.equip_slot != Item.EquipSlot.NONE and not get_parent() is EquipmentSlot:
-		action_list.add_item("Wear", 0)
+	if held_item.equip_slot != Item.EquipSlot.NONE:
+		if get_parent() is EquipmentSlot:
+			action_list.add_item("Unequip", 0)
+		else:
+			action_list.add_item("Equip", 1)
 	
 	if held_item.action != null:
-		action_list.add_item("Use", 1)
+		action_list.add_item("Use", 2)
 	
 	if held_item.quantity > 1:
-		action_list.add_item("Split", 2)
+		action_list.add_item("Split", 3)
 	
-	action_list.add_item("Inspect", 3)
-	action_list.add_item("Drop", 4)
+	action_list.add_item("Inspect", 4)
+	action_list.add_item("Drop", 5)
 
 func pick_up() -> void:
 	item_picked_up.emit(self)
@@ -79,19 +82,19 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 
 func _on_context_menu_pressed(id: int) -> void:
 	match id:
-		0:
-			wear_requested.emit(self)
 		1:
-			held_item.execute_action()
+			wear_requested.emit(self)
 		2:
+			held_item.execute_action()
+		3:
 			var dialog := _create_input_dialog()
 			dialog.get_amount.connect(_split_stack)
 			dialog.setup("Split stack", held_item.quantity - 1, 1)
-		3:
+		4:
 			var dialog := inspect_dialog_scene.instantiate()
 			add_child(dialog)
 			dialog.setup(held_item)
-		4:
+		5:
 			if held_item.quantity > 1:
 				var dialog := _create_input_dialog()
 				dialog.get_amount.connect(_drop_items)
