@@ -5,6 +5,7 @@ class_name ItemCursor
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	InventoryManager.moving_item_ended.connect(queue_free)
 
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -16,30 +17,24 @@ func _input(event: InputEvent) -> void:
 	var put_one := event.is_action_pressed("put_one_item")
 	if not put_one and not event.is_action_pressed("pickup_item"): return
 	
-	var item := InventoryManager.picked_item_entry
+	var item := InventoryManager.picked_item
 	if item == null: return
 	get_viewport().set_input_as_handled()
 	
 	var container := _get_hovered_container()
 	
-	if put_one:
-		if container != null and not container is EquipmentSlot and container.try_drop(item, true):
-			_finish_moving()
-	elif container == null:
-		InventoryManager.cancel_moving_item()
-		queue_free()
-	elif container.has_method("try_drop") and container.try_drop(item):
-		_finish_moving()
+	if container == null:
+		if not put_one: InventoryManager.put_down_item()
+	elif container.try_drop(item, put_one):
+		InventoryManager.put_down_item()
 
 func _get_hovered_container() -> Control:
-	var container := get_viewport().gui_get_hovered_control()
-	if container == null or not container.is_in_group("Item Drop Target"):
-		return null
-	return container
-
-func _finish_moving() -> void:
-	InventoryManager.put_down_item()
-	queue_free()
+	var node: Node = get_viewport().gui_get_hovered_control()
+	while node != null:
+		if node.is_in_group("Item Drop Target") and node.has_method("try_drop"):
+			return node as Control
+		node = node.get_parent()
+	return null
 
 func setup(item: ItemEntry, cell_size: int) -> void:
 	texture = item.texture

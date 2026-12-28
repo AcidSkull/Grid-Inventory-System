@@ -55,17 +55,19 @@ func _ready() -> void:
 	_build_cells(inventory.rows, inventory.cols)
 	
 	inventory.contents_changed.connect(_refresh)
-	inventory.setup_cells()
+	InventoryManager.moving_item_ended.connect(_refresh)
+	if inventory.cells.is_empty():
+		inventory.setup_cells()
 	
 	setup_items()
 
 func _process(_delta: float) -> void:
-	if Engine.is_editor_hint(): return
+	if Engine.is_editor_hint() or inventory == null: return
 	
 	for c in cell_grid.get_children():
 		c.self_modulate = default_color
 	
-	var item := InventoryManager.picked_item_entry
+	var item := InventoryManager.picked_item
 	if item == null or not is_mouse_inside(): return
 	
 	var origin := _get_drop_origin(item)
@@ -114,7 +116,9 @@ func _place_item_scene(item: ItemEntry, x: int, y: int) -> void:
 	item_layer.add_child(new_item_scene)
 	new_item_scene.setup(item, x, y, CELL_SIZE)
 	new_item_scene.item_picked_up.connect(_on_item_picked_up)
-	new_item_scene.wear_requested.connect(_on_wear_requested)
+	new_item_scene.equip_requested.connect(_on_equip_requested)
+	if item == InventoryManager.picked_item:
+		new_item_scene.hide()
 
 func is_mouse_inside() -> bool:
 	return cell_grid.get_global_rect().has_point(get_global_mouse_position())
@@ -132,31 +136,10 @@ func _on_item_picked_up(item: ItemBox) -> void:
 	add_child(cursor)
 	cursor.setup(item.held_item, CELL_SIZE)
 	
-	InventoryManager.pick_up_item(item, inventory)
+	InventoryManager.pick_up_item(item.held_item, inventory)
 
 func try_drop(item: ItemEntry, one := false) -> bool:
-	var origin := _get_drop_origin(item)
-	var target := inventory.check_for_stack_target(item, origin)
-	var moved := 1
-	
-	if target != null:
-		var amount := 1 if one else item.quantity
-		moved = amount - target.add(amount)
-	else:
-		var placed := ItemEntry.new(item.item, 1) if one else item
-		if not inventory.can_place_item_here(placed, origin): return false
-		if not one: InventoryManager.remove_from_source()
-		
-		inventory.place_item(placed, origin)
-		_place_item_scene(placed, origin.x, origin.y)
-		if not one: return true
-	
-	item.quantity -= moved
-	
-	if item.quantity > 0: return false
-	if not one:
-		InventoryManager.remove_from_source()
-	return true
+	return ItemTransfer.move(item, InventoryManager.picked_source, inventory, _get_drop_origin(item), one)
 
-func _on_wear_requested(_item: ItemBox) -> void:
-	pass
+func _on_equip_requested(item: ItemBox) -> void:
+	ItemTransfer.equip(item.held_item, inventory, InventoryManager.equipment)

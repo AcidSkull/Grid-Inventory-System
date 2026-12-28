@@ -32,7 +32,7 @@ func add_item(item: Item, item_quantity: int = 1) -> void:
 	var placed_new: bool = false
 	while remaining > 0:
 		var cords: Vector2i = check_for_free_spot(item)
-		if cords.x == -1: return
+		if cords.x == -1: break
 		
 		var entry := ItemEntry.new(item, 0)
 		remaining = entry.add(remaining)

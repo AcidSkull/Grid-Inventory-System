@@ -10,40 +10,52 @@ class_name EquipmentSlot
 @export var default_color: Color = self_modulate
 
 @export_category("Requirments")
-@export var slot_type: Item.EquipSlot = Item.EquipSlot.NONE
+@export var slot_id: String = ""
 
-var equiped_item: ItemEntry:
-	get:
-		return InventoryManager.equipment.get(name)
 var CELL_SIZE: int = InventoryManager.CELL_SIZE
+var current_item_scene: ItemBox
+var slot_type: Item.EquipSlot = Item.EquipSlot.NONE
 
 func _ready() -> void:
-	_create_item_scene()
+	if slot_id.is_empty():
+		slot_id = name
+	slot_type = InventoryManager.equipment.get_type(slot_id)
+	InventoryManager.equipment.changed.connect(_refresh)
+	InventoryManager.moving_item_ended.connect(_refresh)
 	InventoryManager.highlight_equipment.connect(_on_highlight_equipment)
 	InventoryManager.clear_highlight_equipment.connect(_on_clear_highlight_equipment)
+	_refresh()
 
-func _create_item_scene() -> void:
-	if equiped_item == null: return
-	var new_item_scene = item_scene.instantiate()
-	add_child(new_item_scene)
-	new_item_scene.setup(equiped_item, 0, 0, CELL_SIZE)
-	new_item_scene.item_picked_up.connect(_on_item_picked_up)
-
-func try_drop(item: ItemEntry) -> bool:
-	if equiped_item != null or item.equip_slot != slot_type:
-		return false
+func _refresh() -> void:
+	if is_instance_valid(current_item_scene):
+		current_item_scene.queue_free()
+	current_item_scene = null
 	
-	InventoryManager.remove_from_source()
-	InventoryManager.equip_item(name, item)
-	_create_item_scene()
-	return true
+	var item := InventoryManager.equipment.get_item(slot_id)
+	if item == null: return
+	
+	current_item_scene = item_scene.instantiate()
+	add_child(current_item_scene)
+	current_item_scene.setup(item, 0, 0, CELL_SIZE)
+	current_item_scene.item_picked_up.connect(_on_item_picked_up)
+	current_item_scene.unequip_requested.connect(_on_unequip_requested)
+	current_item_scene.size = size
+	
+	var held := InventoryManager.picked_item
+	if held == item:
+		current_item_scene.hide()
+
+func try_drop(item: ItemEntry, one: bool = false) -> bool:
+	if one or item.equip_slot != slot_type:
+		return false
+	return ItemTransfer.equip(item, InventoryManager.picked_source, InventoryManager.equipment, slot_id)
 
 func _on_item_picked_up(item: ItemBox) -> void:
 	var cursor := item_cursor.instantiate()
 	add_child(cursor)
 	cursor.setup(item.held_item, CELL_SIZE)
 	
-	InventoryManager.pick_up_equiped_item(item, name)
+	InventoryManager.pick_up_item(item.held_item, InventoryManager.equipment)
 
 func _on_highlight_equipment(type: Item.EquipSlot) -> void:
 	if slot_type == type:
@@ -51,3 +63,6 @@ func _on_highlight_equipment(type: Item.EquipSlot) -> void:
 
 func _on_clear_highlight_equipment() -> void:
 	self_modulate = default_color
+
+func _on_unequip_requested(_itembox: ItemBox) -> void:
+	ItemTransfer.unequip(slot_id, InventoryManager.equipment, InventoryManager.player_inventory)

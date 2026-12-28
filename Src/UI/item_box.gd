@@ -2,7 +2,10 @@ extends TextureRect
 class_name ItemBox
 
 signal item_picked_up(item: ItemBox)
-signal wear_requested(box: ItemBox)
+signal equip_requested(box: ItemBox)
+signal unequip_requested(box: ItemBox)
+
+enum MenuAction { UNEQUIP, EQUIP, USE, SPLIT, INSPECT, DROP }
 
 @export var tooltip_scene: PackedScene
 @export var input_dialog_scene: PackedScene
@@ -41,18 +44,18 @@ func _build_context_menu() -> void:
 	
 	if held_item.equip_slot != Item.EquipSlot.NONE:
 		if get_parent() is EquipmentSlot:
-			action_list.add_item("Unequip", 0)
+			action_list.add_item("Unequip", MenuAction.UNEQUIP)
 		else:
-			action_list.add_item("Equip", 1)
+			action_list.add_item("Equip", MenuAction.EQUIP)
 	
 	if held_item.action != null:
-		action_list.add_item("Use", 2)
+		action_list.add_item("Use", MenuAction.USE)
 	
 	if held_item.quantity > 1:
-		action_list.add_item("Split", 3)
+		action_list.add_item("Split", MenuAction.SPLIT)
 	
-	action_list.add_item("Inspect", 4)
-	action_list.add_item("Drop", 5)
+	action_list.add_item("Inspect", MenuAction.INSPECT)
+	action_list.add_item("Drop", MenuAction.DROP)
 
 func pick_up() -> void:
 	item_picked_up.emit(self)
@@ -82,19 +85,21 @@ func _make_custom_tooltip(_for_text: String) -> Object:
 
 func _on_context_menu_pressed(id: int) -> void:
 	match id:
-		1:
-			wear_requested.emit(self)
-		2:
+		MenuAction.UNEQUIP:
+			unequip_requested.emit(self)
+		MenuAction.EQUIP:
+			equip_requested.emit(self)
+		MenuAction.USE:
 			held_item.execute_action()
-		3:
+		MenuAction.SPLIT:
 			var dialog := _create_input_dialog()
 			dialog.get_amount.connect(_split_stack)
 			dialog.setup("Split stack", held_item.quantity - 1, 1)
-		4:
+		MenuAction.INSPECT:
 			var dialog := inspect_dialog_scene.instantiate()
 			add_child(dialog)
 			dialog.setup(held_item)
-		5:
+		MenuAction.DROP:
 			if held_item.quantity > 1:
 				var dialog := _create_input_dialog()
 				dialog.get_amount.connect(_drop_items)
